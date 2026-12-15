@@ -1,0 +1,17 @@
+{
+  "source": "Wikipedia — List of NBA annual rebounding leaders",
+  "as_of": "2026-12-16",
+  "scope": "All NBA seasons, 1950–51 to 2025–26. Each player's longest streak. Ben Wallace and DeAndre Jordan also have streaks of 2.",
+  "ranking": [
+    { "player": "Dennis Rodman",    "team": "DET / SAS / CHI", "value": 7, "seasons": "1991–92 to 1997–98" },
+    { "player": "Moses Malone",     "team": "HOU / PHI",       "value": 5, "seasons": "1980–81 to 1984–85" },
+    { "player": "Wilt Chamberlain", "team": "PHW / SFW / PHI", "value": 4, "seasons": "1959–60 to 1962–63, and again 1965–66 to 1968–69" },
+    { "player": "Kevin Garnett",    "team": "MIN",             "value": 4, "seasons": "2003–04 to 2006–07" },
+    { "player": "Dwight Howard",    "team": "ORL",             "value": 3, "seasons": "2007–08 to 2009–10" },
+    { "player": "Andre Drummond",   "team": "DET / CLE",       "value": 3, "seasons": "2017–18 to 2019–20" },
+    { "player": "Domantas Sabonis", "team": "SAC",             "value": 3, "seasons": "2022–23 to 2024–25" },
+    { "player": "Bill Russell",     "team": "BOS",             "value": 2, "seasons": "1957–58 to 1958–59, and again 1963–64 to 1964–65" },
+    { "player": "Hakeem Olajuwon",  "team": "HOU",             "value": 2, "seasons": "1988–89 to 1989–90" },
+    { "player": "Dikembe Mutombo",  "team": "ATL / PHI",       "value": 2, "seasons": "1999–00 to 2000–01" }
+  ]
+}

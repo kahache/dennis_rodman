@@ -1,0 +1,17 @@
+{
+  "source": "Wikipedia — List of NBA annual rebounding leaders",
+  "as_of": "2026-12-16",
+  "scope": "League-leading averages only, seasons 1979–80 to 2025–26. Seasons that did not lead the league are not included.",
+  "ranking": [
+    { "player": "Dennis Rodman",  "team": "DET", "value": 18.7, "season": "1991–92" },
+    { "player": "Dennis Rodman",  "team": "DET", "value": 18.3, "season": "1992–93" },
+    { "player": "Dennis Rodman",  "team": "SAS", "value": 17.3, "season": "1993–94" },
+    { "player": "Dennis Rodman",  "team": "SAS", "value": 16.8, "season": "1994–95" },
+    { "player": "Dennis Rodman",  "team": "CHI", "value": 16.1, "season": "1996–97" },
+    { "player": "Andre Drummond", "team": "DET", "value": 16.0, "season": "2017–18" },
+    { "player": "Andre Drummond", "team": "DET", "value": 15.6, "season": "2018–19" },
+    { "player": "Ben Wallace",    "team": "DET", "value": 15.4, "season": "2002–03" },
+    { "player": "Moses Malone",   "team": "PHI", "value": 15.3, "season": "1982–83" },
+    { "player": "Kevin Love",     "team": "MIN", "value": 15.2, "season": "2010–11" }
+  ]
+}

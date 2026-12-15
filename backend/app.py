@@ -1,129 +1,88 @@
 """
 app.py — Rodman Historic Feats API
-FastAPI backend. Frontend is in ../frontend relative to this file.
+FastAPI backend that also serves the static frontend in ../frontend.
 
-Run from project root:
+Run from the project root:
     uvicorn backend.app:app --port 8000 --reload
-
-Or from inside backend/:
-    uvicorn app:app --port 8000 --reload
 """
 
-from fastapi import FastAPI, HTTPException
-from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse
-import os
+from pathlib import Path
 
-import cache
-import feats as feats_catalog
-import nba_client
+from fastapi import FastAPI, HTTPException, Query
+from fastapi.responses import FileResponse
+
+from . import feats as feats_catalog
+from . import rankings
+
+FRONTEND_DIR = Path(__file__).parent.parent / "frontend"
 
 app = FastAPI(
     title="Rodman Historic Feats API",
     description="Because The Worm deserves an API.",
-    version="2.0.0",
+    version="3.0.0",
 )
 
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=["*"],
-    allow_methods=["GET"],
-    allow_headers=["*"],
-)
 
 # ---------------------------------------------------------------------------
-# Frontend path resolution
-# backend/app.py lives one level below the project root, so frontend/ is ../frontend
+# Frontend — one route per page and asset
 # ---------------------------------------------------------------------------
-_BACKEND_DIR = os.path.dirname(os.path.abspath(__file__))
-_PROJECT_ROOT = os.path.abspath(os.path.join(_BACKEND_DIR, ".."))
-FRONTEND_DIR  = os.path.join(_PROJECT_ROOT, "frontend")
 
-print(f"[startup] Backend dir  : {_BACKEND_DIR}")
-print(f"[startup] Frontend dir : {FRONTEND_DIR}")
-print(f"[startup] index.html   : {os.path.isfile(os.path.join(FRONTEND_DIR, 'index.html'))}")
+_FRONTEND_ROUTES = {
+    "/":          "index.html",
+    "/ranking":   "ranking.html",
+    "/timeline":  "timeline.html",
+    "/career":    "career.html",
+    "/style.css": "style.css",
+    "/app.js":    "app.js",
+}
 
 
-@app.get("/", include_in_schema=False)
-def serve_index():
-    return FileResponse(os.path.join(FRONTEND_DIR, "index.html"))
+def _serve(filename: str):
+    def handler():
+        return FileResponse(FRONTEND_DIR / filename)
+    return handler
 
-@app.get("/timeline", include_in_schema=False)
-def serve_timeline():
-    return FileResponse(os.path.join(FRONTEND_DIR, "timeline.html"))
 
-@app.get("/career", include_in_schema=False)
-def serve_career():
-    return FileResponse(os.path.join(FRONTEND_DIR, "career.html"))
-
-@app.get("/ranking", include_in_schema=False)
-def serve_ranking():
-    return FileResponse(os.path.join(FRONTEND_DIR, "ranking.html"))
-
-@app.get("/style.css", include_in_schema=False)
-def serve_css():
-    return FileResponse(os.path.join(FRONTEND_DIR, "style.css"))
-
-@app.get("/app.js", include_in_schema=False)
-def serve_js():
-    return FileResponse(os.path.join(FRONTEND_DIR, "app.js"))
+for _route, _filename in _FRONTEND_ROUTES.items():
+    app.add_api_route(_route, _serve(_filename), include_in_schema=False)
 
 
 # ---------------------------------------------------------------------------
-# API Routes
+# API routes
 # ---------------------------------------------------------------------------
+
+def _get_feat_or_404(feat_id: str) -> dict:
+    feat = feats_catalog.get_feat(feat_id)
+    if feat is None:
+        raise HTTPException(status_code=404, detail=f"Feat '{feat_id}' not found.")
+    return feat
+
 
 @app.get("/api/feats", summary="List all historic feats")
 def list_feats():
-    return {
-        "feats": feats_catalog.get_all_feats(),
-        "total": len(feats_catalog.FEATS),
-    }
+    all_feats = feats_catalog.get_all_feats()
+    return {"feats": all_feats, "total": len(all_feats)}
 
 
 @app.get("/api/feats/{feat_id}", summary="Get feat metadata")
 def get_feat_meta(feat_id: str):
-    feat = feats_catalog.get_feat(feat_id)
-    if feat is None:
-        raise HTTPException(status_code=404, detail=f"Feat '{feat_id}' not found.")
-    return {k: v for k, v in feat.items() if k not in ("source_strategy", "mock_file")}
+    return feats_catalog.public_view(_get_feat_or_404(feat_id))
 
 
 @app.get("/api/feats/{feat_id}/ranking", summary="Get top-N ranking for a feat")
-def get_ranking(feat_id: str, top_n: int = 10):
-    feat = feats_catalog.get_feat(feat_id)
-    if feat is None:
-        raise HTTPException(status_code=404, detail=f"Feat '{feat_id}' not found.")
-
-    top_n = max(1, min(top_n, 25))
-
-    cache_key = f"ranking:{feat_id}:{top_n}"
-    cached = cache.get(cache_key)
-    if cached:
-        print(f"[cache] HIT  {cache_key}")
-        return cached
-
-    ranking, source = nba_client.fetch_ranking(feat, top_n=top_n)
-
-    response = {
+def get_ranking(feat_id: str, top_n: int = Query(10, ge=1, le=25)):
+    feat = _get_feat_or_404(feat_id)
+    result = rankings.load_ranking(feat, top_n=top_n)
+    ranking = result["ranking"]
+    return {
+        **feats_catalog.public_view(feat),
         "feat_id":           feat_id,
-        "title":             feat["title"],
-        "subtitle":          feat["subtitle"],
-        "unit":              feat["unit"],
-        "source":            source,
-        "ranking":           ranking,
+        **result,
         "rodman_in_ranking": any(p["is_rodman"] for p in ranking),
         "rodman_is_first":   bool(ranking and ranking[0]["is_rodman"]),
     }
-
-    cache.set(cache_key, response)
-    return response
 
 
 @app.get("/api/health", summary="Health check")
 def health():
     return {"status": "ok", "message": "The Worm is alive 🐛"}
-
-@app.get("/api/cache/stats", include_in_schema=False)
-def cache_stats_route():
-    return cache.stats()
