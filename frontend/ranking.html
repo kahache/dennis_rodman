@@ -10,8 +10,8 @@
 <body>
 
   <!-- ── Sound toggle ── -->
-  <button class="sound-toggle" id="soundToggle" title="Toggle sound">
-    <span class="sound-icon" id="soundIcon">🔊</span>
+  <button class="sound-toggle" id="soundToggle" title="Toggle sound" aria-label="Toggle sound">
+    <span class="sound-icon" id="soundIcon" aria-hidden="true">🔊</span>
   </button>
 
   <!-- ── Loading overlay ── -->
@@ -40,16 +40,15 @@
     <div class="error-state" id="errorState" style="display:none;">
       <div class="error-icon">⚠️</div>
       <h3>Could Not Load Ranking</h3>
-      <p>The backend might not be running. Start it with:<br>
-         <code style="color:var(--red);">uvicorn app:app --port 8000 --reload</code>
-      </p>
+      <p>Something went wrong on our side. Please try again.</p>
+      <a href="/" class="back-btn">← All Feats</a>
     </div>
   </main>
 
   <!-- ── Head-to-Head drawer (slides in from right) ── -->
   <div class="h2h-overlay" id="h2hOverlay"></div>
-  <aside class="h2h-drawer" id="h2hDrawer">
-    <button class="h2h-close" id="h2hClose">✕</button>
+  <aside class="h2h-drawer" id="h2hDrawer" role="dialog" aria-modal="true" aria-label="Head-to-head comparison with Dennis Rodman">
+    <button class="h2h-close" id="h2hClose" aria-label="Close comparison">✕</button>
     <div class="h2h-content" id="h2hContent"></div>
   </aside>
 
@@ -62,7 +61,7 @@
         — Free to use, share, and remix under
         <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener" class="footer-link">CC BY-SA 4.0</a>
       </p>
-      <p class="footer-stats">Stats: <span>nba_api</span> + Basketball-Reference ✦ Built with AI assistance</p>
+      <p class="footer-stats">Stats: Wikipedia + Basketball-Reference ✦ Built with AI assistance</p>
     </div>
   </footer>
 

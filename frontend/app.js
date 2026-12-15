@@ -12,7 +12,8 @@
  *   - Career Arc animated line chart (SVG)
  */
 
-const API_BASE = "http://localhost:8000";
+// Same origin: the backend serves this file, so relative URLs work on any host or port.
+const API_BASE = "";
 
 // ============================================================
 // STATIC DATA
@@ -22,12 +23,12 @@ const API_BASE = "http://localhost:8000";
 const DID_YOU_KNOW = {
   rebounding_titles: {
     headline: "Seven. Consecutive. Titles.",
-    fact: "Rodman won the rebounding crown in 1991–92 with Detroit — a team that was his rival. He then moved to San Antonio and kept winning. Then Chicago. The titles followed him across three franchises, three coaches, and three different offensive systems. The next best in the modern era has four at most.",
+    fact: "Rodman won the rebounding crown in 1991–92 with Detroit — a team that was his rival. He then moved to San Antonio and kept winning. Then Chicago. The titles followed him across three franchises, three coaches, and three different offensive systems. Since 1973–74 the next best is Moses Malone, with six.",
     emoji: "👑",
   },
   season_rpg: {
     headline: "Shorter than most power forwards. Didn't care.",
-    fact: "Rodman's 18.7 RPG in 1991–92 is the highest single-season average by any player since Bill Russell in 1964. He pulled this off at 6'7\" — shorter than almost every center and most power forwards he competed against. His secret: he watched film obsessively and calculated where each teammate's shot would land before it left their hands.",
+    fact: "Rodman's 18.7 RPG in 1991–92 is the highest league-leading average of the last 50 seasons. He pulled this off at 6'7\" — shorter than almost every center and most power forwards he competed against. His secret: he watched film obsessively and calculated where each teammate's shot would land before it left their hands.",
     emoji: "📐",
   },
   offensive_rebounds_season: {
@@ -37,13 +38,8 @@ const DID_YOU_KNOW = {
   },
   consecutive_titles: {
     headline: "He was 36. Still averaging 15 RPG.",
-    fact: "The streak ended after the 1997–98 season — not because someone outrebounded him, but because Rodman was aging out of the game. He was 36 years old in that final title season and still pulled 15 RPG. The only other player to match his seven-season streak is Wilt Chamberlain, who played in an era with no other elite rebounders.",
+    fact: "The streak ended after the 1997–98 season — not because someone outrebounded him, but because Rodman was aging out of the game. He was 36 years old in that final title season and still pulled 15 RPG. Nobody else in NBA history has more than five in a row: Moses Malone, from 1980–81 to 1984–85.",
     emoji: "🕰️",
-  },
-  chaos_index: {
-    headline: "He showed up to his own press conference in a wedding dress.",
-    fact: "In 1997, Rodman was suspended 6 games for headbutting a referee. His response: hold a press conference dressed as a bride, arriving in a horse-drawn carriage to promote his book 'I Should Be Dead By Now'. He also got suspended for kicking a courtside cameraman, for which he paid $200,000. The NBA once fined him for dyeing his hair.",
-    emoji: "👰",
   },
 };
 
@@ -65,137 +61,53 @@ const PLAYER_STATS = {
   "Moses Malone": {
     seasons: 21, career_rpg: 12.2, best_rpg: 17.6,
     career_ppg: 20.3, career_apg: 1.4,  career_spg: 0.8, career_bpg: 1.3,
-    reb_titles: 4, championships: 1, all_defensive: 0,
+    reb_titles: 6, championships: 1, all_defensive: 0,
     note: "6'10\" C — Chairman of the Boards",
-  },
-  "Kevin Willis": {
-    seasons: 21, career_rpg: 8.0,  best_rpg: 11.0,
-    career_ppg: 13.0, career_apg: 1.1,  career_spg: 0.6, career_bpg: 0.7,
-    reb_titles: 0, championships: 1, all_defensive: 0,
-    note: "7'0\" C/PF",
   },
   "Hakeem Olajuwon": {
     seasons: 18, career_rpg: 11.1, best_rpg: 14.0,
     career_ppg: 21.8, career_apg: 2.5,  career_spg: 1.7, career_bpg: 3.1,
-    reb_titles: 1, championships: 2, all_defensive: 5,
+    reb_titles: 2, championships: 2, all_defensive: 5,
     note: "7'0\" C — The Dream",
-  },
-  "Charles Barkley": {
-    seasons: 16, career_rpg: 11.7, best_rpg: 14.6,
-    career_ppg: 22.1, career_apg: 3.9,  career_spg: 1.5, career_bpg: 0.8,
-    reb_titles: 1, championships: 0, all_defensive: 0,
-    note: "6'6\" PF — Sir Charles",
-  },
-  "Bill Laimbeer": {
-    seasons: 14, career_rpg: 9.7,  best_rpg: 11.9,
-    career_ppg: 12.9, career_apg: 2.4,  career_spg: 0.6, career_bpg: 0.8,
-    reb_titles: 1, championships: 2, all_defensive: 0,
-    note: "6'11\" C — Bad Boys Detroit",
-  },
-  "David Robinson": {
-    seasons: 14, career_rpg: 10.6, best_rpg: 13.0,
-    career_ppg: 21.1, career_apg: 2.5,  career_spg: 1.7, career_bpg: 3.0,
-    reb_titles: 1, championships: 2, all_defensive: 4,
-    note: "7'1\" C — The Admiral",
   },
   "Dikembe Mutombo": {
     seasons: 18, career_rpg: 10.3, best_rpg: 13.0,
     career_ppg: 9.8,  career_apg: 1.5,  career_spg: 0.5, career_bpg: 3.3,
-    reb_titles: 1, championships: 0, all_defensive: 8,
+    reb_titles: 2, championships: 0, all_defensive: 8,
     note: "7'2\" C — Finger Wag",
   },
   "Kevin Garnett": {
     seasons: 21, career_rpg: 10.0, best_rpg: 13.9,
     career_ppg: 17.8, career_apg: 3.7,  career_spg: 1.3, career_bpg: 1.4,
-    reb_titles: 1, championships: 1, all_defensive: 9,
+    reb_titles: 4, championships: 1, all_defensive: 9,
     note: "6'11\" PF — The Big Ticket",
-  },
-  "Buck Williams": {
-    seasons: 17, career_rpg: 9.9,  best_rpg: 12.5,
-    career_ppg: 12.8, career_apg: 1.3,  career_spg: 0.8, career_bpg: 0.7,
-    reb_titles: 1, championships: 0, all_defensive: 0,
-    note: "6'8\" PF",
   },
   "Dwight Howard": {
     seasons: 19, career_rpg: 11.8, best_rpg: 14.5,
     career_ppg: 16.9, career_apg: 1.5,  career_spg: 0.9, career_bpg: 2.1,
-    reb_titles: 3, championships: 0, all_defensive: 5,
+    reb_titles: 5, championships: 0, all_defensive: 5,
     note: "6'10\" C — Superman",
-  },
-  "Rudy Gobert": {
-    seasons: 11, career_rpg: 12.3, best_rpg: 15.1,
-    career_ppg: 12.4, career_apg: 1.3,  career_spg: 0.6, career_bpg: 2.3,
-    reb_titles: 3, championships: 0, all_defensive: 5,
-    note: "7'1\" C — The Stifle Tower",
   },
   "Andre Drummond": {
     seasons: 12, career_rpg: 13.8, best_rpg: 17.8,
     career_ppg: 14.0, career_apg: 1.6,  career_spg: 1.2, career_bpg: 1.6,
-    reb_titles: 2, championships: 0, all_defensive: 0,
+    reb_titles: 4, championships: 0, all_defensive: 0,
     note: "6'10\" C",
-  },
-  "Rasheed Wallace": {
-    seasons: 16, career_rpg: 6.7,  best_rpg: 9.5,
-    career_ppg: 14.4, career_apg: 2.0,  career_spg: 1.0, career_bpg: 1.4,
-    reb_titles: 0, championships: 1, all_defensive: 0,
-    note: "6'11\" PF — Ball don't lie",
-  },
-  "Gary Payton": {
-    seasons: 17, career_rpg: 4.3,  best_rpg: 7.0,
-    career_ppg: 16.3, career_apg: 6.7,  career_spg: 2.0, career_bpg: 0.2,
-    reb_titles: 0, championships: 1, all_defensive: 9,
-    note: "6'4\" PG — The Glove",
-  },
-  "Karl Malone": {
-    seasons: 19, career_rpg: 10.1, best_rpg: 11.8,
-    career_ppg: 25.0, career_apg: 3.6,  career_spg: 1.4, career_bpg: 0.8,
-    reb_titles: 0, championships: 0, all_defensive: 4,
-    note: "6'9\" PF — The Mailman",
-  },
-  "Patrick Ewing": {
-    seasons: 17, career_rpg: 9.8,  best_rpg: 11.8,
-    career_ppg: 21.0, career_apg: 2.4,  career_spg: 1.0, career_bpg: 2.4,
-    reb_titles: 0, championships: 0, all_defensive: 1,
-    note: "7'0\" C — New York's finest",
-  },
-  "Charles Barkley": {
-    seasons: 16, career_rpg: 11.7, best_rpg: 14.6,
-    career_ppg: 22.1, career_apg: 3.9,  career_spg: 1.5, career_bpg: 0.8,
-    reb_titles: 1, championships: 0, all_defensive: 0,
-    note: "6'6\" PF — Sir Charles",
   },
   "Bill Russell": {
     seasons: 13, career_rpg: 22.5, best_rpg: 24.7,
     career_ppg: 15.1, career_apg: 4.3,  career_spg: null, career_bpg: null,
-    reb_titles: 0, championships: 11, all_defensive: 0,
+    reb_titles: 4, championships: 11, all_defensive: 0,
     note: "6'10\" C — 11 rings (pre-1980 era)",
-  },
-  "Rick Mahorn": {
-    seasons: 13, career_rpg: 6.3,  best_rpg: 9.0,
-    career_ppg: 8.5,  career_apg: 1.4,  career_spg: 0.8, career_bpg: 0.9,
-    reb_titles: 0, championships: 1, all_defensive: 0,
-    note: "6'10\" PF — Bad Boys Detroit",
-  },
-  "Vernon Maxwell": {
-    seasons: 13, career_rpg: 2.8,  best_rpg: 4.5,
-    career_ppg: 12.7, career_apg: 3.5,  career_spg: 1.5, career_bpg: 0.3,
-    reb_titles: 0, championships: 1, all_defensive: 0,
-    note: "6'4\" SG — Mad Max",
-  },
-  "Anthony Mason": {
-    seasons: 13, career_rpg: 7.0,  best_rpg: 10.0,
-    career_ppg: 11.8, career_apg: 3.0,  career_spg: 1.1, career_bpg: 0.5,
-    reb_titles: 0, championships: 0, all_defensive: 0,
-    note: "6'7\" PF",
   },
 };
 
 /** Rodman's career stats by season — used in career.html */
 const CAREER_DATA = [
-  { season: "86-87", team: "DET", rpg: 6.5,  champion: false, title: false },
-  { season: "87-88", team: "DET", rpg: 11.6, champion: false, title: false },
+  { season: "86-87", team: "DET", rpg: 4.3,  champion: false, title: false },
+  { season: "87-88", team: "DET", rpg: 8.7,  champion: false, title: false },
   { season: "88-89", team: "DET", rpg: 9.4,  champion: true,  title: false },
-  { season: "89-90", team: "DET", rpg: 10.8, champion: true,  title: false },
+  { season: "89-90", team: "DET", rpg: 9.7,  champion: true,  title: false },
   { season: "90-91", team: "DET", rpg: 12.5, champion: false, title: false },
   { season: "91-92", team: "DET", rpg: 18.7, champion: false, title: true  },
   { season: "92-93", team: "DET", rpg: 18.3, champion: false, title: true  },
@@ -289,7 +201,10 @@ function initSoundToggle() {
   const btn = document.getElementById("soundToggle");
   const icon = document.getElementById("soundIcon");
   if (!btn) return;
-  const upd = () => { icon.textContent = Sound.enabled ? "🔊" : "🔇"; };
+  const upd = () => {
+    icon.textContent = Sound.enabled ? "🔊" : "🔇";
+    btn.setAttribute("aria-pressed", String(Sound.enabled));
+  };
   upd();
   btn.addEventListener("click", () => {
     Sound.setEnabled(!Sound.enabled);
@@ -303,19 +218,21 @@ function initSoundToggle() {
 // ANIMATED COUNTER
 // ============================================================
 
-function animateCounter(el, target, ms = 1000) {
-  const raw = String(target).replace(/,/g, "");
-  const isFloat = raw.includes(".");
-  const decimals = isFloat ? raw.split(".")[1].length : 0;
-  const end = parseFloat(raw);
+const REDUCED_MOTION = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function formatValue(value, decimals) {
+  return decimals > 0 ? value.toFixed(decimals) : value.toLocaleString("en-US");
+}
+
+function animateCounter(el, end, decimals = 0, ms = 1000) {
+  if (REDUCED_MOTION) return;   // the final value is already in the markup
   const start = performance.now();
   const ease = t => 1 - Math.pow(1 - t, 3);
   function step(now) {
     const p = Math.min((now - start) / ms, 1);
-    const v = end * ease(p);
-    el.textContent = isFloat ? v.toFixed(decimals) : Math.floor(v).toLocaleString("en-US");
+    const v = p < 1 ? end * ease(p) : end;
+    el.textContent = formatValue(decimals > 0 ? v : Math.floor(v), decimals);
     if (p < 1) requestAnimationFrame(step);
-    else el.textContent = isFloat ? end.toFixed(decimals) : end.toLocaleString("en-US");
   }
   requestAnimationFrame(step);
 }
@@ -327,7 +244,6 @@ function animateCounter(el, target, ms = 1000) {
 
 const path = window.location.pathname;
 initSoundToggle();
-Sound.playCrowdHum(0.8);
 
 if      (path.includes("ranking"))  initRankingPage();
 else if (path.includes("timeline")) initTimelinePage();
@@ -339,6 +255,10 @@ else                                 initIndexPage();
 // INDEX PAGE
 // ============================================================
 
+window.addEventListener("pageshow", () => {
+  document.getElementById("loadingOverlay")?.classList.remove("visible");
+});
+
 async function initIndexPage() {
   const grid    = document.getElementById("featsGrid");
   const overlay = document.getElementById("loadingOverlay");
@@ -349,10 +269,8 @@ async function initIndexPage() {
     grid.innerHTML = `
       <div class="error-state" style="grid-column:1/-1">
         <div class="error-icon">⚠️</div>
-        <h3>Backend Not Reachable</h3>
-        <p>Make sure the server is running:<br>
-           <code style="color:var(--red);">uvicorn app:app --port 8000 --reload</code>
-        </p>
+        <h3>Couldn't Load the Feats</h3>
+        <p>Something went wrong on our side. Please reload the page.</p>
       </div>`;
   }
 }
@@ -360,19 +278,19 @@ async function initIndexPage() {
 function renderFeatCards(feats, grid, overlay) {
   grid.innerHTML = "";
   feats.forEach(feat => {
-    const card = document.createElement("div");
+    const card = document.createElement("a");
     card.className = "feat-card";
+    card.href = `/ranking?feat=${encodeURIComponent(feat.id)}`;
     card.innerHTML = `
-      <span class="feat-icon">${feat.icon}</span>
-      <div class="feat-title">${feat.title}</div>
-      <div class="feat-subtitle">${feat.subtitle}</div>
-      <p class="feat-description">${feat.description}</p>
-      <span class="feat-arrow">→</span>
+      <span class="feat-icon" aria-hidden="true">${esc(feat.icon)}</span>
+      <div class="feat-title">${esc(feat.title)}</div>
+      <div class="feat-subtitle">${esc(feat.subtitle)}</div>
+      <p class="feat-description">${esc(feat.description)}</p>
+      <span class="feat-arrow" aria-hidden="true">→</span>
     `;
     card.addEventListener("click", () => {
       Sound.playBuzzer();
       overlay.classList.add("visible");
-      setTimeout(() => { window.location.href = `/ranking?feat=${feat.id}`; }, 180);
     });
     grid.appendChild(card);
   });
@@ -391,39 +309,34 @@ async function initRankingPage() {
   const list    = document.getElementById("rankingList");
   const errorEl = document.getElementById("errorState");
 
-  if (!featId) { showError(errorEl, list, "No feat specified in URL."); return; }
+  if (!featId) { showError(errorEl, list, "No feat was selected."); return; }
   overlay.classList.add("visible");
 
   try {
-    const data = await apiFetch(`/api/feats/${featId}/ranking`);
+    const data = await apiFetch(`/api/feats/${encodeURIComponent(featId)}/ranking`);
     overlay.classList.remove("visible");
-    renderRankingHeader(data, header, featId);
+    renderRankingHeader(data, header);
     renderRankingList(data, list);
     renderDidYouKnow(featId);
     initH2HDrawer();
   } catch (err) {
     overlay.classList.remove("visible");
-    errorEl.style.display = "block";
+    showError(errorEl, list, err.status === 404
+      ? "This feat doesn't exist."
+      : "Something went wrong on our side. Please try again.");
   }
 }
 
-const ICON_MAP = {
-  rebounding_titles: "👑", season_rpg: "📈",
-  offensive_rebounds_season: "💥", consecutive_titles: "🔗", chaos_index: "🔥",
-};
-
-function renderRankingHeader(data, container, featId) {
-  const icon        = ICON_MAP[featId] || "🏆";
-  const sourceClass = data.source === "live" ? "live" : "mock";
-  const sourceLabel = data.source === "live" ? "Live data" : "Demo data";
+function renderRankingHeader(data, container) {
   container.innerHTML = `
-    <span class="feat-icon-lg">${icon}</span>
-    <h1>${data.title}</h1>
-    <p class="subtitle">${data.subtitle}</p>
+    <span class="feat-icon-lg" aria-hidden="true">${esc(data.icon)}</span>
+    <h1>${esc(data.title)}</h1>
+    <p class="subtitle">${esc(data.subtitle)}</p>
     <div class="header-actions">
-      <span class="source-badge ${sourceClass}"><span class="dot"></span>${sourceLabel}</span>
+      <span class="source-badge snapshot">Source: ${esc(data.source)} · checked ${esc(data.as_of)}</span>
       <button class="share-btn" id="shareBtn"><span id="shareLabel">⬡ Share</span></button>
     </div>
+    <p class="scope-note">${esc(data.scope)}</p>
   `;
   document.getElementById("shareBtn").addEventListener("click", handleShare);
 }
@@ -432,7 +345,7 @@ function handleShare() {
   const url = window.location.href;
   const label = document.getElementById("shareLabel");
   const btn   = document.getElementById("shareBtn");
-  const copy = (success) => {
+  const copy = () => {
     label.textContent = "✓ Copied!";
     btn.classList.add("share-copied");
     Sound.playChime();
@@ -460,33 +373,39 @@ function renderRankingList(data, container) {
     if (isFirst)  classes += " rank-first";
     if (isRodman) classes += " is-rodman";
 
-    const wormBadge  = isRodman ? `<span class="worm-badge">🐛 The Worm</span>` : "";
-    const teamLabel  = player.team   ? `<div class="player-team">${player.team}</div>` : "";
-    const seasonInfo = player.season   ? `<div class="player-team">${player.season}</div>`
-                     : player.seasons ? `<div class="player-team">${player.seasons}</div>` : "";
-    const hasH2H     = !isRodman && PLAYER_STATS[player.player];
+    const wormBadge  = isRodman ? `<div><span class="worm-badge">🐛 The Worm</span></div>` : "";
+    const teamLabel  = player.team ? `<div class="player-team">${esc(player.team)}</div>` : "";
+    const period     = player.season || player.seasons;
+    const seasonInfo = period ? `<div class="player-team">${esc(period)}</div>` : "";
+    const hasH2H     = !isRodman && Object.hasOwn(PLAYER_STATS, player.player);
     const h2hHint    = hasH2H ? `<span class="h2h-hint">⚡ vs Rodman</span>` : "";
 
     const item = document.createElement("div");
     item.className = classes;
-    if (hasH2H) item.style.cursor = "pointer";
-    item.dataset.player = player.player;
 
     item.innerHTML = `
-      <div class="rank-number">${player.rank}</div>
+      <div class="rank-number">${esc(player.rank)}</div>
       <div class="player-info">
-        <div class="player-name">${player.player}${wormBadge}</div>
-        ${teamLabel}${seasonInfo}
+        <div class="player-name">${esc(player.player)}</div>
+        ${wormBadge}${teamLabel}${seasonInfo}
       </div>
       <div class="player-value" style="text-align:right;">
-        <span class="value-number" data-target="${player.value}">0</span>
-        <span class="value-unit">${data.unit}</span>
+        <span class="value-number">${esc(formatValue(player.value, data.decimals))}</span>
+        <span class="value-unit">${esc(data.unit)}</span>
         <div>${h2hHint}</div>
       </div>
     `;
 
     if (hasH2H) {
-      item.addEventListener("click", () => openH2H(player.player));
+      // The whole row opens the comparison, so it has to work as a button.
+      item.style.cursor = "pointer";
+      item.tabIndex = 0;
+      item.setAttribute("role", "button");
+      item.setAttribute("aria-label", `Compare ${player.player} with Dennis Rodman`);
+      item.addEventListener("click", () => openH2H(player.player, item));
+      item.addEventListener("keydown", e => {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openH2H(player.player, item); }
+      });
     }
 
     container.appendChild(item);
@@ -495,7 +414,7 @@ function renderRankingList(data, container) {
       item.classList.add("visible");
       setTimeout(() => {
         const el = item.querySelector(".value-number");
-        animateCounter(el, player.value, 1000);
+        animateCounter(el, player.value, data.decimals);
         if (isFirst && isRodman) Sound.playChime();
       }, 150);
     }, 70 * index);
@@ -514,7 +433,7 @@ function renderDidYouKnow(featId) {
 
   panel.style.display = "block";
   panel.innerHTML = `
-    <div class="dyk-icon">${dyk.emoji}</div>
+    <div class="dyk-icon" aria-hidden="true">${dyk.emoji}</div>
     <div class="dyk-body">
       <div class="dyk-label">DID YOU KNOW?</div>
       <div class="dyk-headline">${dyk.headline}</div>
@@ -539,10 +458,13 @@ function initH2HDrawer() {
   document.addEventListener("keydown", e => { if (e.key === "Escape") closeH2H(); });
 }
 
-function openH2H(playerName) {
+let h2hOpener = null;
+
+function openH2H(playerName, opener) {
   const rodman   = PLAYER_STATS["Dennis Rodman"];
   const opponent = PLAYER_STATS[playerName];
   if (!rodman || !opponent) return;
+  h2hOpener = opener || null;
 
   Sound.playBuzzer();
 
@@ -582,7 +504,7 @@ function openH2H(playerName) {
       </div>
       <div class="h2h-vs">VS</div>
       <div class="h2h-player">
-        <div class="h2h-name">${playerName}</div>
+        <div class="h2h-name">${esc(playerName)}</div>
         <div class="h2h-note">${opponent.note}</div>
       </div>
     </div>
@@ -592,11 +514,16 @@ function openH2H(playerName) {
 
   overlay.classList.add("active");
   drawer.classList.add("open");
+  document.getElementById("h2hClose")?.focus();
 }
 
 function closeH2H() {
-  document.getElementById("h2hDrawer")?.classList.remove("open");
+  const drawer = document.getElementById("h2hDrawer");
+  if (!drawer?.classList.contains("open")) return;
+  drawer.classList.remove("open");
   document.getElementById("h2hOverlay")?.classList.remove("active");
+  h2hOpener?.focus();
+  h2hOpener = null;
 }
 
 
@@ -697,7 +624,8 @@ function drawCareerChart(container) {
     return `
       <circle cx="${xs[i]}" cy="${ys[i]}" r="${r}"
               fill="${color}" stroke="${stroke}" stroke-width="2"
-              class="career-point" data-index="${i}"
+              class="career-point" data-index="${i}" tabindex="0" role="img"
+              aria-label="${d.season}, ${d.team}: ${d.rpg} rebounds per game${d.title ? ", rebounding title" : ""}${d.champion ? ", NBA champion" : ""}"
               style="cursor:pointer; transition: r 0.15s;"/>
       ${inner}`;
   }).join("");
@@ -754,8 +682,8 @@ function drawCareerChart(container) {
   // Tooltip on hover
   const tooltip = document.getElementById("chartTooltip");
   container.querySelectorAll(".career-point").forEach(pt => {
-    pt.addEventListener("mouseenter", e => {
-      const idx = parseInt(pt.dataset.index);
+    const show = () => {
+      const idx = parseInt(pt.dataset.index, 10);
       const d   = CAREER_DATA[idx];
       const badges = [];
       if (d.champion) badges.push("💍 Champion");
@@ -766,11 +694,16 @@ function drawCareerChart(container) {
       `;
       tooltip.style.display = "block";
       const rect = container.getBoundingClientRect();
-      tooltip.style.left = (e.clientX - rect.left + 12) + "px";
-      tooltip.style.top  = (e.clientY - rect.top  - 10) + "px";
-    });
-    pt.addEventListener("mouseleave", () => { tooltip.style.display = "none"; });
-    pt.addEventListener("click", () => { if (Sound.enabled) Sound.playChime(); });
+      const dot  = pt.getBoundingClientRect();
+      tooltip.style.left = (dot.right - rect.left + 8) + "px";
+      tooltip.style.top  = (dot.top   - rect.top  - 10) + "px";
+    };
+    const hide = () => { tooltip.style.display = "none"; };
+    pt.addEventListener("mouseenter", show);
+    pt.addEventListener("mouseleave", hide);
+    pt.addEventListener("focus", show);
+    pt.addEventListener("blur", hide);
+    pt.addEventListener("click", () => { show(); Sound.playChime(); });
   });
 }
 
@@ -799,8 +732,19 @@ function renderSeasonCards(container) {
 
 async function apiFetch(path) {
   const res = await fetch(`${API_BASE}${path}`);
-  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  if (!res.ok) {
+    const err = new Error(`HTTP ${res.status}`);
+    err.status = res.status;
+    throw err;
+  }
   return res.json();
+}
+
+/** Escape a value before putting it into an HTML template. */
+function esc(value) {
+  return String(value).replace(/[&<>"']/g, c => (
+    { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]
+  ));
 }
 
 function showError(errorEl, listEl, message) {

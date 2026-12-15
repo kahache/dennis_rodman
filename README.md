@@ -1,36 +1,31 @@
-# 🐛 Rodman Historic Feats — v2
+# 🐛 Rodman Historic Feats
 
-A tribute app for Dennis Rodman. Every feat shown is one where **The Worm ranks #1**.
+A tribute app for Dennis Rodman. Every feat shown is one where **The Worm ranks #1 by value**, within a scope the app states openly.
 
 ---
 
 ## Project Structure
 
 ```
-rodman-historic-feats/
+dennis_rodman/
 ├── backend/
-│   ├── app.py                        # FastAPI app + static file serving
-│   ├── feats.py                      # Feat catalog (5 feats, all Rodman #1)
-│   ├── nba_client.py                 # nba_api live queries + mock fallback
-│   ├── cache.py                      # In-memory TTL cache (10 min)
-│   ├── requirements.txt
-│   └── mocks/
-│       ├── rebounding_titles.json
-│       ├── season_rpg.json
-│       ├── offensive_rebounds_season.json
-│       ├── consecutive_titles.json
-│       └── chaos_index.json
+│   ├── app.py              # FastAPI app: API + static frontend
+│   ├── feats.py            # Feat catalog
+│   ├── rankings.py         # Loads a data file, sorts by value, assigns ranks
+│   ├── requirements.txt    # Runtime dependencies
+│   └── data/               # One checked snapshot per feat
 ├── frontend/
-│   ├── index.html
-│   ├── ranking.html
+│   ├── index.html          # Feat cards
+│   ├── ranking.html        # Top 10, "Did you know", head-to-head drawer
+│   ├── career.html         # RPG by season (SVG chart)
+│   ├── timeline.html       # The seven-title streak
 │   ├── style.css
 │   └── app.js
 ├── tests/
-│   ├── __init__.py                   # sys.path bootstrap
-│   ├── test_cache.py                 # 17 tests — cache set/get/TTL/clear/stats
-│   ├── test_feats.py                 # 16 tests — catalog shape, contracts
-│   ├── test_nba_client.py            # 22 tests — mocks, normalise, fallback, Rodman #1
-│   └── test_api.py                   # 24 tests — endpoints, caching, rankings
+│   ├── test_feats.py       # Catalog shape
+│   ├── test_rankings.py    # Ranking logic, data integrity, "Rodman is #1"
+│   └── test_api.py         # Endpoints, input validation, frontend routes
+├── requirements-dev.txt    # Runtime + test dependencies
 ├── pytest.ini
 └── README.md
 ```
@@ -41,13 +36,12 @@ rodman-historic-feats/
 
 ```bash
 # 1 — Install dependencies
-cd backend && pip install -r requirements.txt
+pip install -r backend/requirements.txt
 
-# 2 — Start the server (from inside backend/)
-uvicorn app:app --port 8000 --reload
+# 2 — Start the server (from the project root)
+uvicorn backend.app:app --port 8000 --reload
 
-# 3 — Open the app
-open http://localhost:8000
+# 3 — Open http://localhost:8000
 ```
 
 ---
@@ -56,23 +50,29 @@ open http://localhost:8000
 
 ```bash
 # From the project root
-pip install pytest pytest-cov
+pip install -r requirements-dev.txt
 pytest
-
-# With coverage report
-pytest --cov=backend --cov-report=term-missing
 ```
+
+The tests need no network access. They also run on every push and pull request (`.github/workflows/tests.yml`).
 
 ---
 
-## The 5 Feats (all Rodman #1)
+## The Feats
 
-| Feat | Rodman's Record | Data |
-|------|----------------|------|
-| Most Rebounding Titles (modern era) | 7 titles | Mock |
-| Highest Single-Season RPG (post-1980) | 18.7 RPG in 1991–92 | nba_api → mock |
-| Most Offensive Rebounds in a Season (post-1980) | 523 in 1991–92 | nba_api → mock |
-| Most Consecutive Rebounding Titles | 7 straight (1991–98) | Mock |
-| The Worm's Chaos Index | 312 chaos points | Mock |
+| Feat | Rodman's record | Scope | Source |
+|------|-----------------|-------|--------|
+| Most Rebounding Titles | 7 | Since 1973–74 | Wikipedia |
+| Highest Single-Season RPG | 18.7 in 1991–92 | League-leading averages since 1979–80 | Wikipedia |
+| Most Offensive Rebounds in a Season | 523 in 1991–92 | Since 1982–83 | Basketball-Reference |
+| Most Consecutive Rebounding Titles | 7 straight (1991–92 to 1997–98) | All-time | Wikipedia |
 
-> **Live vs Mock:** Feats marked `nba_api → mock` attempt a real query to stats.nba.com first. On failure (timeout, rate-limit, etc.) the app falls back silently to local JSON. A badge on the ranking page shows which source was used.
+Scopes matter. All-time, three Moses Malone seasons (1978–79 to 1981–82) rank above Rodman's 523 offensive rebounds, and Wilt Chamberlain won 11 rebounding titles before 1973. The ranking page shows the scope and the source under each title.
+
+## Data
+
+Each file in `backend/data/` is a snapshot checked by hand on the date in its `as_of` field, and declares its `source` and `scope`. The order of entries in a file means nothing: rankings are sorted by value, and ties share a rank.
+
+To add a feat, add its data file and an entry in `backend/feats.py`. `tests/test_rankings.py` fails if Rodman is not the outright leader — in that case re-scope the feat honestly or leave it out.
+
+The career stats in the head-to-head drawer (`PLAYER_STATS` in `frontend/app.js`) and the "Did you know" anecdotes have **not** been checked against a source yet, except for the rebounding-title counts.
