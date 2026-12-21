@@ -1,8 +1,8 @@
 """
 pages.py — Builds the HTML pages and API payloads.
 
-Both the FastAPI app (development) and scripts/build_static.py (the static
-site that gets deployed) go through this module, so they cannot drift apart.
+Both the FastAPI app and scripts/build_static.py (the optional static
+export) go through this module, so they cannot drift apart.
 """
 
 from html import escape
@@ -24,6 +24,8 @@ PAGES = {
     "/method":   "method.html",
 }
 ASSETS = ["style.css", "app.js"]
+# Folders copied as they are: social cards and self-hosted fonts.
+ASSET_DIRS = ["og", "fonts"]
 
 _HEAD_MARKER = "<!-- head:extra -->"
 
@@ -80,7 +82,7 @@ def _inject(html: str, extra_head: str) -> str:
     return html.replace(_HEAD_MARKER, extra_head)
 
 
-def render_page(filename: str, site_url: str = "", extra_head: str = "") -> str:
+def render_page(filename: str, site_url: str = "") -> str:
     """A regular page with the site-wide social card."""
     html = (FRONTEND_DIR / filename).read_text(encoding="utf-8")
     route = next(route for route, name in PAGES.items() if name == filename)
@@ -90,10 +92,10 @@ def render_page(filename: str, site_url: str = "", extra_head: str = "") -> str:
                     "with the source and scope of every number.",
         site_url=site_url, path=route, image="/og/site.png",
     )
-    return _inject(html, "\n  ".join(filter(None, [meta, extra_head])))
+    return _inject(html, meta)
 
 
-def render_feat_page(feat: dict, site_url: str = "", extra_head: str = "") -> str:
+def render_feat_page(feat: dict, site_url: str = "") -> str:
     """The ranking page for one feat, with its own title and social card."""
     html = (FRONTEND_DIR / "ranking.html").read_text(encoding="utf-8")
     title = f"{feat['title']} — {SITE_NAME}"
@@ -104,4 +106,4 @@ def render_feat_page(feat: dict, site_url: str = "", extra_head: str = "") -> st
         path=f"/feat/{feat['id']}", image=f"/og/{feat['id']}.png",
     )
     feat_tag = f'<meta name="feat-id" content="{escape(feat["id"])}" />'
-    return _inject(html, "\n  ".join(filter(None, [meta, feat_tag, extra_head])))
+    return _inject(html, "\n  ".join([meta, feat_tag]))

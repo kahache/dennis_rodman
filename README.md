@@ -1,6 +1,6 @@
 # 🐛 Rodman Historic Feats
 
-A tribute site for Dennis Rodman. Every feat shown is one where **The Worm ranks #1 by value**, inside a scope the page states openly, with the source of every number.
+A tribute site for Dennis Rodman, meant to be run on your own machine. Nothing is loaded from third parties and nothing is tracked. Every feat shown is one where **The Worm ranks #1 by value**, inside a scope the page states openly, with the source of every number.
 
 ---
 
@@ -9,7 +9,7 @@ A tribute site for Dennis Rodman. Every feat shown is one where **The Worm ranks
 ```
 dennis_rodman/
 ├── backend/
-│   ├── app.py              # FastAPI development server
+│   ├── app.py              # FastAPI server (how you run the site)
 │   ├── pages.py            # Builds pages and JSON (shared by server and static build)
 │   ├── feats.py            # Feat catalog
 │   ├── rankings.py         # Loads a data file, sorts by value, assigns ranks
@@ -22,13 +22,13 @@ dennis_rodman/
 │   ├── timeline.html       # The seven-title streak
 │   ├── method.html         # "How we know": rule, sources, what was removed
 │   ├── og/                 # Social-card images (generated, committed)
+│   ├── fonts/              # Self-hosted fonts (SIL Open Font License)
 │   ├── style.css
 │   └── app.js
 ├── scripts/
-│   ├── build_static.py     # Writes the deployable static site to dist/
+│   ├── build_static.py     # Optional: writes the site as static files to dist/
 │   └── make_og.py          # Regenerates the social-card images
 ├── tests/
-├── vercel.json             # Static deployment: build command, headers
 ├── requirements-dev.txt
 └── pytest.ini
 ```
@@ -52,15 +52,15 @@ pytest
 
 The tests need no network access. They also run on every push and pull request (`.github/workflows/tests.yml`).
 
-## Build the Static Site
+## Optional: Build It as Static Files
 
-The published site is plain files: the build step turns the data into JSON and writes everything to `dist/`. It needs only Python's standard library.
+The project is meant to be run locally, as above. If you prefer to host it somewhere, this writes the whole site (pages, JSON, fonts, images) to `dist/` as plain files, using only Python's standard library:
 
 ```bash
 python scripts/build_static.py
 ```
 
-`vercel.json` runs that command on deploy. A test checks that the built JSON equals what the development server returns. On Vercel the build also adds its cookieless Web Analytics script; that feature has to be switched on in the project's dashboard.
+A test checks that the built JSON equals what the development server returns.
 
 After changing a feat or its data, regenerate the social cards with `python scripts/make_og.py` (needs Chrome or Edge) and commit the images.
 
@@ -89,4 +89,4 @@ The career stats in the head-to-head drawer (`PLAYER_STATS` in `frontend/app.js`
 
 ## License
 
-Code: MIT (`LICENSE`). Text, data files and images: CC BY-SA 4.0 (`LICENSE-CONTENT.md`). Not affiliated with the NBA, any team or player, or the sources cited.
+Code: MIT (`LICENSE`). Text, data files and images: CC BY-SA 4.0 (`LICENSE-CONTENT.md`). Fonts: SIL Open Font License 1.1 (`frontend/fonts/`). Not affiliated with the NBA, any team or player, or the sources cited.

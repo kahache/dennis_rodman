@@ -26,6 +26,7 @@ from backend import rankings                # noqa: E402
 
 OUT_DIR = ROOT / "frontend" / "og"
 WIDTH, HEIGHT = 1200, 630
+FONTS_URI = (ROOT / "frontend" / "fonts").as_uri()
 
 BROWSER_CANDIDATES = [
     "chrome", "google-chrome", "chromium", "chromium-browser", "msedge",
@@ -37,8 +38,11 @@ BROWSER_CANDIDATES = [
 
 TEMPLATE = """<!DOCTYPE html>
 <html><head><meta charset="UTF-8">
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@400;500&family=Inter+Tight:wght@400;600&display=swap" rel="stylesheet">
 <style>
+  @font-face {{ font-family: 'Bebas Neue'; src: url('{fonts}/bebas-neue-400.woff2'); }}
+  @font-face {{ font-family: 'DM Mono'; font-weight: 400; src: url('{fonts}/dm-mono-400.woff2'); }}
+  @font-face {{ font-family: 'DM Mono'; font-weight: 500; src: url('{fonts}/dm-mono-500.woff2'); }}
+  @font-face {{ font-family: 'Inter Tight'; font-weight: 400 700; src: url('{fonts}/inter-tight-variable.woff2'); }}
   * {{ margin: 0; box-sizing: border-box; }}
   html, body {{ width: {width}px; height: {height}px; }}
   body {{
@@ -48,9 +52,11 @@ TEMPLATE = """<!DOCTYPE html>
   }}
   .eyebrow {{ font-family: 'DM Mono', monospace; font-size: 24px; letter-spacing: 0.12em;
               text-transform: uppercase; color: #FFB81C; }}
-  .value {{ font-family: 'Bebas Neue', sans-serif; font-size: 230px; line-height: 0.9; color: #FFB81C; }}
+  .value {{ font-family: 'Bebas Neue', sans-serif; font-size: 200px; line-height: 0.9; color: #FFB81C; }}
   .unit  {{ font-family: 'DM Mono', monospace; font-size: 28px; color: #bbb; margin-top: 4px; }}
   .title {{ font-family: 'Bebas Neue', sans-serif; font-size: {title_size}px; line-height: 1; margin-top: 20px; }}
+  .scope {{ font-family: 'DM Mono', monospace; font-size: 26px; color: #FFB81C; margin-top: 10px; }}
+  .unit, .scope {{ font-variant-ligatures: none; }}
   .foot  {{ display: flex; justify-content: space-between; align-items: flex-end;
             font-family: 'DM Mono', monospace; font-size: 22px; color: #999; }}
   .foot b {{ color: #f0f0f0; font-weight: 500; }}
@@ -60,6 +66,7 @@ TEMPLATE = """<!DOCTYPE html>
   <div>
     {hero}
     <div class="title">{title}</div>
+    <div class="scope">{scope}</div>
   </div>
   <div class="foot"><span><b>{left}</b></span><span>{right}</span></div>
 </body></html>
@@ -85,10 +92,12 @@ def feat_card(feat: dict) -> str:
     hero = (f'<div class="value">{escape(format_value(top["value"], feat["decimals"]))}</div>'
             f'<div class="unit">{escape(feat["unit"])} · {escape(when)}</div>')
     return TEMPLATE.format(
+        fonts=FONTS_URI,
         width=WIDTH, height=HEIGHT, title_size=76,
         eyebrow="Dennis Rodman · #1",
         hero=hero,
         title=escape(feat["title"]),
+        scope=escape(feat["subtitle"]),
         left="Rodman Historic Feats",
         right=f"Source checked {escape(result['as_of'])}",
     )
@@ -96,10 +105,12 @@ def feat_card(feat: dict) -> str:
 
 def site_card() -> str:
     return TEMPLATE.format(
+        fonts=FONTS_URI,
         width=WIDTH, height=HEIGHT, title_size=150,
         eyebrow="The rebounding records where The Worm ranks #1",
         hero="",
         title="RODMAN<br>HISTORIC FEATS",
+        scope="",
         left=f"{len(feats_catalog.FEATS)} records",
         right="Every number with its source and scope",
     )

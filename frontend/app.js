@@ -1,5 +1,5 @@
 /**
- * app.js — Rodman Historic Feats v3
+ * app.js — Rodman Historic Feats
  *
  * Pages: index, ranking, timeline, career
  * Features:
@@ -26,8 +26,8 @@ const API_BASE = "";
  */
 const DID_YOU_KNOW = {
   trb_pct_season: {
-    headline: "Six of the twelve best seasons ever.",
-    fact: "Rebound rate estimates the share of available rebounds a player grabs while he is on the floor, so it does not depend on pace or minutes. Rodman's 29.7% in 1994–95 is the only season above 27% since the stat is tracked, and six of the twelve best seasons on record are his. He led the league in rebound rate eight years in a row, from 1990–91 to 1997–98; nobody else has led it more than four times.",
+    headline: "Four of the ten best seasons ever.",
+    fact: "Rebound rate estimates the share of available rebounds a player grabs while he is on the floor, so it does not depend on pace or minutes. Rodman's 29.7% in 1994–95 is the only season above 27% since the stat is tracked (1970–71), and four of the ten best seasons on record are his.",
     emoji: "🧲",
   },
   rebounding_titles: {
@@ -52,7 +52,7 @@ const DID_YOU_KNOW = {
   },
   offensive_rebounds_season: {
     headline: "Only Moses got there first.",
-    fact: "Rodman's 523 offensive rebounds in 1991–92 are the fourth-highest total in NBA history. The three seasons above it all belong to Moses Malone, between 1978–79 and 1981–82. Since then, the closest anyone else has come is 443 (Jayson Williams, 1997–98).",
+    fact: "Rodman's 523 offensive rebounds in 1991–92 are the fourth-highest total in NBA history. The three seasons above it all belong to Moses Malone, between 1978–79 and 1981–82. Since 1991–92, the closest anyone else has come is 443 (Jayson Williams, 1997–98).",
     emoji: "💥",
   },
 };

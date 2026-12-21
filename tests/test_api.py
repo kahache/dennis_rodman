@@ -159,3 +159,15 @@ def test_unknown_social_card_returns_404(client):
 
 def test_unknown_path_returns_404(client):
     assert client.get("/nope").status_code == 404
+
+
+def test_fonts_are_served(client):
+    res = client.get("/fonts/bebas-neue-400.woff2")
+    assert res.status_code == 200
+    assert res.headers["content-type"] == "font/woff2"
+    assert res.content.startswith(b"wOF2")
+
+
+@pytest.mark.parametrize("name", ["nope.woff2", "OFL-DMMono.txt", "..%2fapp.js"])
+def test_other_files_in_the_fonts_route_return_404(client, name):
+    assert client.get(f"/fonts/{name}").status_code == 404

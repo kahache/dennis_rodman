@@ -1,8 +1,8 @@
 """
 app.py — Rodman Historic Feats, development server.
 
-Serves the same pages and JSON that scripts/build_static.py writes to dist/
-for deployment, so what you see locally is what gets published.
+This is how the project is meant to be used: run it locally. The optional
+static export (scripts/build_static.py) writes the same pages and JSON.
 
 Run from the project root:
     uvicorn backend.app:app --port 8000 --reload
@@ -63,6 +63,14 @@ def og_image(name: str):
     if not known or not path.is_file():
         raise HTTPException(status_code=404)
     return FileResponse(path)
+
+
+@app.get("/fonts/{name}", include_in_schema=False)
+def font(name: str):
+    fonts = {p.name: p for p in (pages.FRONTEND_DIR / "fonts").glob("*.woff2")}
+    if name not in fonts:
+        raise HTTPException(status_code=404)
+    return FileResponse(fonts[name], media_type="font/woff2")
 
 
 # ---------------------------------------------------------------------------

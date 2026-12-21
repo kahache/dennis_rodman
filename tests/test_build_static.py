@@ -18,7 +18,7 @@ SITE = "https://example.test"
 @pytest.fixture(scope="module")
 def dist(tmp_path_factory):
     target = tmp_path_factory.mktemp("site") / "dist"
-    build_static.build(target, site_url=SITE, analytics=True)
+    build_static.build(target, site_url=SITE)
     return target
 
 
@@ -70,18 +70,10 @@ def test_absolute_urls_are_left_out_when_the_site_url_is_unknown(tmp_path):
     assert "og:image" not in html and "og:url" not in html
 
 
-def test_analytics_script_only_when_enabled(dist, tmp_path):
-    assert "/_vercel/insights/script.js" in read(dist / "index.html")
-    build_static.build(tmp_path / "dist", analytics=False)
-    assert "_vercel" not in read(tmp_path / "dist" / "index.html")
-
-
 def test_internal_links_point_to_files_that_exist(dist):
     """Clean URLs: /career is career.html, /feat/x is feat/x.html."""
     for page in dist.rglob("*.html"):
         for href in re.findall(r'(?:href|src)="(/[^"#?]*)"', read(page)):
-            if href.startswith("/_vercel/"):
-                continue
             target = dist / href.lstrip("/")
             candidates = [target, target.with_suffix(".html"), target / "index.html"]
             assert any(c.is_file() for c in candidates), f"{page.name}: {href}"
@@ -95,11 +87,47 @@ def test_build_replaces_a_previous_build(tmp_path):
     assert not (target / "stale.txt").exists()
 
 
-@pytest.mark.parametrize("env,expected", [
-    ({"SITE_URL": "https://a.test"}, "https://a.test"),
-    ({"VERCEL_PROJECT_PRODUCTION_URL": "b.vercel.app"}, "https://b.vercel.app"),
-    ({"SITE_URL": "https://a.test", "VERCEL_PROJECT_PRODUCTION_URL": "b.vercel.app"}, "https://a.test"),
-    ({}, ""),
-])
-def test_site_url_from_env(env, expected):
-    assert build_static.site_url_from_env(env) == expected
+
+
+# ---------------------------------------------------------------------------
+# No inline scripts and nothing loaded from a third party, so the site works
+# offline and can be hosted behind a strict Content-Security-Policy.
+# ---------------------------------------------------------------------------
+
+ALLOWED_ORIGINS = (
+    "https://github.com/",                 # links
+    "https://creativecommons.org/",        # links
+    "https://example.test",                # the SITE used in this build
+)
+
+
+def test_pages_have_no_inline_scripts_or_event_handlers(dist):
+    for page in dist.rglob("*.html"):
+        html = read(page)
+        for tag in re.findall(r"<script\b[^>]*>", html):
+            assert " src=" in tag, f"{page.name}: inline script"
+        assert not re.search(r"\son[a-z]+\s*=", html), f"{page.name}: inline event handler"
+
+
+def test_pages_only_reference_allowed_origins(dist):
+    for page in dist.rglob("*.html"):
+        for url in re.findall(r'(?:href|src|content)="(https?://[^"]+)"', read(page)):
+            assert url.startswith(ALLOWED_ORIGINS), f"{page.name}: {url}"
+
+
+def test_scripts_are_same_origin(dist):
+    for page in dist.rglob("*.html"):
+        for src in re.findall(r'<script\b[^>]*\ssrc="([^"]+)"', read(page)):
+            assert src.startswith("/") and not src.startswith("//"), f"{page.name}: {src}"
+
+
+def test_fonts_are_self_hosted(dist):
+    css = read(dist / "style.css")
+    assert "@import" not in css
+    # Inline SVG data URLs name the SVG namespace; nothing may be *loaded* over http(s).
+    assert not re.search(r"url\(\s*['\"]?https?:", css)
+    fonts = re.findall(r"url\('(/fonts/[^']+)'\)", css)
+    assert len(fonts) == 4
+    for font in fonts:
+        assert (dist / font.lstrip("/")).read_bytes().startswith(b"wOF2"), font
+    assert len(list((dist / "fonts").glob("OFL-*.txt"))) == 3

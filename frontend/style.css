@@ -4,7 +4,23 @@
    Fonts: Bebas Neue (display) + DM Mono (data) + Inter Tight (body)
    ============================================================ */
 
-@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@400;500&family=Inter+Tight:wght@400;500;600;700&display=swap');
+/* Fonts are served from this site (see fonts/), so no third party sees the visitor. */
+@font-face {
+  font-family: 'Bebas Neue'; font-style: normal; font-weight: 400; font-display: swap;
+  src: url('/fonts/bebas-neue-400.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'DM Mono'; font-style: normal; font-weight: 400; font-display: swap;
+  src: url('/fonts/dm-mono-400.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'DM Mono'; font-style: normal; font-weight: 500; font-display: swap;
+  src: url('/fonts/dm-mono-500.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Inter Tight'; font-style: normal; font-weight: 400 700; font-display: swap;
+  src: url('/fonts/inter-tight-variable.woff2') format('woff2');
+}
 
 /* ── CSS Variables ── */
 :root {
@@ -336,22 +352,6 @@ code, .mono { font-family: var(--font-mono); }
   margin-top: 0.75rem;
   letter-spacing: 0.06em;
 }
-.source-badge.live {
-  background: rgba(0, 220, 100, 0.12);
-  border: 1px solid rgba(0, 220, 100, 0.3);
-  color: #00dc64;
-}
-.source-badge.mock {
-  background: rgba(255, 184, 28, 0.1);
-  border: 1px solid rgba(255, 184, 28, 0.3);
-  color: var(--gold);
-}
-.source-badge .dot {
-  width: 6px; height: 6px;
-  border-radius: 50%;
-  background: currentColor;
-  animation: pulse 2s ease-in-out infinite;
-}
 
 /* ── Ranking list ── */
 .ranking-list {
@@ -549,7 +549,7 @@ code, .mono { font-family: var(--font-mono); }
 }
 
 /* ============================================================
-   v2 ADDITIONS
+   SOUND, SHARE AND DEEP DIVES
    ============================================================ */
 
 /* ── Sound toggle button ── */
@@ -691,7 +691,7 @@ code, .mono { font-family: var(--font-mono); }
 }
 
 /* ============================================================
-   v3 ADDITIONS
+   TIMELINE, CAREER AND HEAD-TO-HEAD
    ============================================================ */
 
 /* ── Sound toggle ── */

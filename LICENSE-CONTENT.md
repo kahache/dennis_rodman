@@ -10,3 +10,9 @@ The source code is licensed separately under the MIT License; see `LICENSE`.
 The statistics themselves are facts taken from the public sources named in
 each data file. This project is not affiliated with the NBA, with any team or
 player, or with those sources.
+
+## Fonts
+
+The font files in `frontend/fonts/` are not covered by the licenses above.
+Bebas Neue, DM Mono and Inter Tight are distributed under the SIL Open Font
+License 1.1; the license text for each one is in that folder.
