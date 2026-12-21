@@ -144,7 +144,6 @@ const TITLE_STREAK = [
   { season: "1997–98", team: "CHI", rpg: 15.0, champion: true  },
 ];
 
-const TEAM_COLORS = { DET: "#C8102E", SAS: "#C4CED4", CHI: "#CE1141" };
 
 
 // ============================================================
@@ -596,7 +595,7 @@ function initTimelinePage() {
 
   container.innerHTML = TITLE_STREAK.map((d, i) => {
     const pct       = ((d.rpg / (maxRpg * 1.1)) * 100).toFixed(1);
-    const color     = d.champion ? "var(--gold)" : TEAM_COLORS[d.team] || "var(--red)";
+    const color     = d.champion ? "var(--gold)" : "var(--red)";
     const badge     = d.champion ? `<span class="bar-badge">💍 Champion</span>` : "";
     const teamLabel = `<span class="bar-team">${d.team}</span>`;
 
@@ -671,13 +670,10 @@ function drawCareerChart(container) {
 
   // Data points
   const points = CAREER_DATA.map((d, i) => {
-    const r     = d.champion && d.title ? 8 : d.champion ? 7 : d.title ? 7 : 5;
-    const color = d.champion && d.title ? "var(--gold)"
-                : d.champion            ? "var(--gold)"
-                : d.title               ? "var(--red)"
-                : "var(--red)";
-    const stroke = d.champion ? "var(--gold)" : "var(--red)";
-    const inner  = d.champion ? `<circle cx="${xs[i]}" cy="${ys[i]}" r="3" fill="var(--black)"/>` : "";
+    const r      = d.champion || d.title ? 7 : 5;
+    const color  = d.champion ? "var(--gold)" : d.title ? "var(--red)" : "var(--black)";
+    const stroke = d.champion ? "var(--gold)" : d.title ? "var(--red)" : "var(--text-muted)";
+    const inner  = "";
     return `
       <circle cx="${xs[i]}" cy="${ys[i]}" r="${r}"
               fill="${color}" stroke="${stroke}" stroke-width="2"

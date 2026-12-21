@@ -56,15 +56,6 @@ def feat_page(feat_id: str):
     return pages.render_feat_page(_get_feat_or_404(feat_id))
 
 
-@app.get("/og/{name}.png", include_in_schema=False)
-def og_image(name: str):
-    path = pages.FRONTEND_DIR / "og" / f"{name}.png"
-    known = name == "site" or feats_catalog.get_feat(name) is not None
-    if not known or not path.is_file():
-        raise HTTPException(status_code=404)
-    return FileResponse(path)
-
-
 @app.get("/fonts/{name}", include_in_schema=False)
 def font(name: str):
     fonts = {p.name: p for p in (pages.FRONTEND_DIR / "fonts").glob("*.woff2")}
