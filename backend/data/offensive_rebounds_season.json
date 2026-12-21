@@ -1,0 +1,126 @@
+{
+  "source": "Basketball-Reference — NBA single-season leaders for offensive rebounds",
+  "as_of": "2026-12-21",
+  "scope": "Completed NBA seasons, 1982–83 to 2025–26.",
+  "ranking": [
+    {
+      "player": "Dennis Rodman",
+      "team": "DET",
+      "value": 523,
+      "season": "1991–92"
+    },
+    {
+      "player": "Dennis Rodman",
+      "team": "SAS",
+      "value": 453,
+      "season": "1993–94"
+    },
+    {
+      "player": "Moses Malone",
+      "team": "PHI",
+      "value": 445,
+      "season": "1982–83"
+    },
+    {
+      "player": "Jayson Williams",
+      "team": "NJN",
+      "value": 443,
+      "season": "1997–98"
+    },
+    {
+      "player": "Hakeem Olajuwon",
+      "team": "HOU",
+      "value": 440,
+      "season": "1984–85"
+    },
+    {
+      "player": "Andre Drummond",
+      "team": "DET",
+      "value": 440,
+      "season": "2013–14"
+    },
+    {
+      "player": "Andre Drummond",
+      "team": "DET",
+      "value": 437,
+      "season": "2014–15"
+    },
+    {
+      "player": "Andre Drummond",
+      "team": "DET",
+      "value": 423,
+      "season": "2018–19"
+    },
+    {
+      "player": "Dennis Rodman",
+      "team": "CHI",
+      "value": 421,
+      "season": "1997–98"
+    }
+  ],
+  "all_time": {
+    "scope": "Every NBA season since offensive rebounds were first recorded (1973–74).",
+    "ranking": [
+      {
+        "player": "Moses Malone",
+        "team": "HOU",
+        "value": 587,
+        "season": "1978–79"
+      },
+      {
+        "player": "Moses Malone",
+        "team": "HOU",
+        "value": 573,
+        "season": "1979–80"
+      },
+      {
+        "player": "Moses Malone",
+        "team": "HOU",
+        "value": 558,
+        "season": "1981–82"
+      },
+      {
+        "player": "Dennis Rodman",
+        "team": "DET",
+        "value": 523,
+        "season": "1991–92"
+      },
+      {
+        "player": "Moses Malone",
+        "team": "HOU",
+        "value": 474,
+        "season": "1980–81"
+      },
+      {
+        "player": "Dennis Rodman",
+        "team": "SAS",
+        "value": 453,
+        "season": "1993–94"
+      },
+      {
+        "player": "Moses Malone",
+        "team": "PHI",
+        "value": 445,
+        "season": "1982–83"
+      },
+      {
+        "player": "Jayson Williams",
+        "team": "NJN",
+        "value": 443,
+        "season": "1997–98"
+      },
+      {
+        "player": "Hakeem Olajuwon",
+        "team": "HOU",
+        "value": 440,
+        "season": "1984–85"
+      },
+      {
+        "player": "Andre Drummond",
+        "team": "DET",
+        "value": 440,
+        "season": "2013–14"
+      }
+    ]
+  }
+}

@@ -4,68 +4,27 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Rodman Historic Feats</title>
+  <!-- head:extra -->
   <link rel="stylesheet" href="/style.css" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏀</text></svg>" />
 </head>
 <body>
 
   <!-- ── Sound toggle ── -->
-  <button class="sound-toggle" id="soundToggle" title="Toggle sound">
-    <span class="sound-icon" id="soundIcon">🔊</span>
+  <button class="sound-toggle" id="soundToggle" title="Toggle sound" aria-label="Toggle sound">
+    <span class="sound-icon" id="soundIcon" aria-hidden="true">🔊</span>
   </button>
 
   <!-- ── Header ── -->
   <header class="site-header">
     <div class="container">
-      <p class="header-eyebrow">NBA ✦ Chicago Bulls ✦ 1991 – 1998</p>
+      <p class="header-eyebrow">NBA ✦ Rebounding Champion ✦ 1991 – 1998</p>
       <h1 class="header-title">RODMAN<br><span>HISTORIC</span><br>FEATS</h1>
       <p class="header-sub">
-        The numbers behind the most electrifying, chaotic, and unstoppable force the NBA has ever seen.
+        Rebounding records where Dennis Rodman ranks first, each with its source and its scope.
       </p>
 
-      <!--
-      ╔══════════════════════════════════════════════════════════════╗
-      ║  REAL PHOTOS — CC0 Public Domain via Wikimedia Commons       ║
-      ║  Uncomment the block below to enable real Rodman photos.     ║
-      ║  Remove or comment out the EMOJI STRIP block below that.     ║
-      ╚══════════════════════════════════════════════════════════════╝
 
-      <div class="rodman-strip">
-        <div class="photo-wrapper">
-          <img
-            class="rodman-photo"
-            src="https://commons.wikimedia.org/wiki/Special:FilePath/Politicon_2018_(31728960018).jpg"
-            alt="Dennis Rodman at Politicon 2018"
-            title="CC0 Public Domain — Politicon 2018 via Wikimedia Commons"
-            loading="lazy"
-            onerror="this.parentElement.innerHTML='<div class=\'rodman-photo-placeholder\'>🏀</div>'"
-          />
-        </div>
-        <div class="photo-wrapper">
-          <img
-            class="rodman-photo"
-            src="https://commons.wikimedia.org/wiki/Special:FilePath/Politicon_2018_(31728973098).jpg"
-            alt="Dennis Rodman at Politicon 2018"
-            title="CC0 Public Domain — Politicon 2018 via Wikimedia Commons"
-            loading="lazy"
-            onerror="this.parentElement.innerHTML='<div class=\'rodman-photo-placeholder\'>🐛</div>'"
-          />
-        </div>
-        <div class="photo-wrapper">
-          <img
-            class="rodman-photo"
-            src="https://commons.wikimedia.org/wiki/Special:FilePath/Politicon_2018_(31728981508).jpg"
-            alt="Dennis Rodman at Politicon 2018"
-            title="CC0 Public Domain — Politicon 2018 via Wikimedia Commons"
-            loading="lazy"
-            onerror="this.parentElement.innerHTML='<div class=\'rodman-photo-placeholder\'>🐂</div>'"
-          />
-        </div>
-      </div>
-      <p class="photo-credit">Photos: Politicon 2018 — CC0 Public Domain via Wikimedia Commons</p>
-      -->
-
-      <!-- ── EMOJI STRIP — Remove this block when enabling real photos above ── -->
       <div class="rodman-strip">
         <div class="rodman-photo-placeholder" title="Dennis Rodman #91">🏀</div>
         <div class="rodman-photo-placeholder" title="Dennis Rodman — The Worm">🐛</div>
@@ -76,7 +35,7 @@
 
       <div class="feats-intro">
         <h2>Choose a Historic Feat</h2>
-        <p>Click any card to see where The Worm stands in the all-time rankings.</p>
+        <p>Click any card to see the full ranking.</p>
       </div>
     </div>
   </header>
@@ -104,6 +63,12 @@
           <div class="deep-dive-desc">Rodman's consecutive rebounding title streak — animated year by year</div>
           <span class="feat-arrow">→</span>
         </a>
+        <a href="/method" class="deep-dive-card">
+          <span class="deep-dive-icon">🔎</span>
+          <div class="deep-dive-name">How We Know</div>
+          <div class="deep-dive-desc">Where every number comes from, what "#1" means here, and what we removed</div>
+          <span class="feat-arrow">→</span>
+        </a>
       </div>
     </div>
   </main>
@@ -120,10 +85,12 @@
       <p class="footer-copy">
         🄯 Copyleft 2025
         <a href="https://github.com/kahache" target="_blank" rel="noopener" class="footer-link">kahache</a>
-        — Free to use, share, and remix under
+        — Text and data free to use, share, and remix under
         <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener" class="footer-link">CC BY-SA 4.0</a>
       </p>
-      <p class="footer-stats">Stats: <span>nba_api</span> + Basketball-Reference ✦ Built with AI assistance</p>
+      <p class="footer-stats">Stats: Wikipedia + Basketball-Reference ✦ Built with AI assistance</p>
+      <p class="footer-stats">Unofficial fan site. Not affiliated with the NBA, any team or Dennis Rodman.</p>
+      <p class="footer-stats"><a href="/method" class="footer-link">How we know these numbers</a> ✦ Code under the MIT License</p>
     </div>
   </footer>
 

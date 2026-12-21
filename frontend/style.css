@@ -4,7 +4,23 @@
    Fonts: Bebas Neue (display) + DM Mono (data) + Inter Tight (body)
    ============================================================ */
 
-@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@400;500&family=Inter+Tight:wght@400;500;600;700&display=swap');
+/* Fonts are served from this site (see fonts/), so no third party sees the visitor. */
+@font-face {
+  font-family: 'Bebas Neue'; font-style: normal; font-weight: 400; font-display: swap;
+  src: url('/fonts/bebas-neue-400.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'DM Mono'; font-style: normal; font-weight: 400; font-display: swap;
+  src: url('/fonts/dm-mono-400.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'DM Mono'; font-style: normal; font-weight: 500; font-display: swap;
+  src: url('/fonts/dm-mono-500.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Inter Tight'; font-style: normal; font-weight: 400 700; font-display: swap;
+  src: url('/fonts/inter-tight-variable.woff2') format('woff2');
+}
 
 /* ── CSS Variables ── */
 :root {
@@ -336,22 +352,6 @@ code, .mono { font-family: var(--font-mono); }
   margin-top: 0.75rem;
   letter-spacing: 0.06em;
 }
-.source-badge.live {
-  background: rgba(0, 220, 100, 0.12);
-  border: 1px solid rgba(0, 220, 100, 0.3);
-  color: #00dc64;
-}
-.source-badge.mock {
-  background: rgba(255, 184, 28, 0.1);
-  border: 1px solid rgba(255, 184, 28, 0.3);
-  color: var(--gold);
-}
-.source-badge .dot {
-  width: 6px; height: 6px;
-  border-radius: 50%;
-  background: currentColor;
-  animation: pulse 2s ease-in-out infinite;
-}
 
 /* ── Ranking list ── */
 .ranking-list {
@@ -549,7 +549,7 @@ code, .mono { font-family: var(--font-mono); }
 }
 
 /* ============================================================
-   v2 ADDITIONS
+   SOUND, SHARE AND DEEP DIVES
    ============================================================ */
 
 /* ── Sound toggle button ── */
@@ -691,7 +691,7 @@ code, .mono { font-family: var(--font-mono); }
 }
 
 /* ============================================================
-   v3 ADDITIONS
+   TIMELINE, CAREER AND HEAD-TO-HEAD
    ============================================================ */
 
 /* ── Sound toggle ── */
@@ -956,3 +956,104 @@ code, .mono { font-family: var(--font-mono); }
   .h2h-drawer { padding: 1.5rem 1rem; }
   .photo-wrapper { width: 90px; height: 120px; }
 }
+
+
+/* ══════════════════════════════════════════════════════════════
+   Accessibility and data provenance
+   ══════════════════════════════════════════════════════════════ */
+
+/* Feat cards are links, so they need the link defaults removed */
+a.feat-card { display: block; color: inherit; text-decoration: none; }
+
+/* Visible keyboard focus everywhere */
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* Source badge for checked snapshots, and the scope line under it */
+.source-badge.snapshot {
+  background: rgba(255, 184, 28, 0.1);
+  border: 1px solid rgba(255, 184, 28, 0.3);
+  color: var(--gold);
+  white-space: normal;
+  text-align: left;
+}
+.scope-note {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-top: 0.75rem;
+  max-width: 60ch;
+}
+
+/* The badge sits on its own line so the player name is never cut for it */
+.player-name { white-space: normal; overflow: visible; }
+.player-info .worm-badge { margin-left: 0; margin-top: 0.2rem; }
+
+/* A drawer that is off-screen must not be reachable with the keyboard */
+.h2h-drawer:not(.open) {
+  visibility: hidden;
+  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1), visibility 0s 0.35s;
+}
+
+/* Respect the visitor's motion preference: jump to the final state */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+}
+
+/* ── Scope toggle (declared scope / all-time) ── */
+.scope-toggle {
+  display: inline-flex;
+  margin-top: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  overflow: hidden;
+}
+.scope-btn {
+  background: transparent;
+  border: 0;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  padding: 0.6rem 1rem;
+  min-height: 44px;
+  cursor: pointer;
+}
+.scope-btn[aria-pressed="true"] { background: var(--gold); color: var(--black); }
+.ranking-gap {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 1.4rem;
+  line-height: 1;
+}
+
+/* ── Deep dives: three cards ── */
+.deep-dive-grid { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+
+/* ── Method page ── */
+.method .context-block { margin-top: 1.5rem; }
+.method .context-block p + p { margin-top: 0.75rem; }
+.table-scroll { overflow-x: auto; margin: 1rem 0; }
+.sources-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; min-width: 640px; }
+.sources-table th, .sources-table td {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.6rem 0.75rem;
+  border-bottom: 1px solid var(--border);
+}
+.sources-table th {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.sources-table a { color: var(--gold); }

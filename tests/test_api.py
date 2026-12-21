@@ -1,22 +1,12 @@
-"""
-test_api.py — Integration tests for FastAPI endpoints.
-
-Uses FastAPI's TestClient (wraps httpx) — no real server needed.
-"""
+"""Integration tests for the development server, using TestClient."""
 
 import pytest
 from fastapi.testclient import TestClient
 
-# app.py imports cache, feats, nba_client — all resolved via tests/__init__.py
-from app import app
-import cache
+from backend import feats as feats_catalog
+from backend.app import app
 
-
-@pytest.fixture(autouse=True)
-def clear_cache_between_tests():
-    cache.clear()
-    yield
-    cache.clear()
+FEAT_IDS = list(feats_catalog.FEATS)
 
 
 @pytest.fixture(scope="module")
@@ -24,174 +14,160 @@ def client():
     return TestClient(app)
 
 
+def test_health(client):
+    res = client.get("/api/health")
+    assert res.status_code == 200
+    assert res.json()["status"] == "ok"
+
+
 # ---------------------------------------------------------------------------
-# Health
+# GET /api/feats and /api/feats/{id}
 # ---------------------------------------------------------------------------
 
-class TestHealth:
-    def test_returns_200(self, client):
-        res = client.get("/api/health")
+class TestFeats:
+    def test_lists_every_feat(self, client):
+        data = client.get("/api/feats").json()
+        assert [f["id"] for f in data["feats"]] == FEAT_IDS
+        assert data["total"] == len(FEAT_IDS)
+
+    def test_list_does_not_leak_internal_fields(self, client):
+        for feat in client.get("/api/feats").json()["feats"]:
+            assert "data_file" not in feat
+
+    @pytest.mark.parametrize("feat_id", FEAT_IDS)
+    def test_get_one_feat(self, client, feat_id):
+        res = client.get(f"/api/feats/{feat_id}")
         assert res.status_code == 200
-
-    def test_body_has_status_ok(self, client):
-        data = client.get("/api/health").json()
-        assert data["status"] == "ok"
-
-    def test_body_has_message(self, client):
-        data = client.get("/api/health").json()
-        assert "message" in data
-
-
-# ---------------------------------------------------------------------------
-# GET /api/feats
-# ---------------------------------------------------------------------------
-
-class TestListFeats:
-    def test_returns_200(self, client):
-        assert client.get("/api/feats").status_code == 200
-
-    def test_returns_feats_list(self, client):
-        data = client.get("/api/feats").json()
-        assert "feats" in data
-        assert isinstance(data["feats"], list)
-
-    def test_total_field_matches_list_length(self, client):
-        data = client.get("/api/feats").json()
-        assert data["total"] == len(data["feats"])
-
-    def test_returns_five_feats(self, client):
-        data = client.get("/api/feats").json()
-        assert data["total"] == 5
-
-    def test_expected_feat_ids_present(self, client):
-        data  = client.get("/api/feats").json()
-        ids   = {f["id"] for f in data["feats"]}
-        expected = {
-            "rebounding_titles", "season_rpg",
-            "offensive_rebounds_season", "consecutive_titles", "chaos_index",
-        }
-        assert expected == ids
-
-    def test_no_internal_fields_leaked(self, client):
-        data = client.get("/api/feats").json()
-        internal = {"source_strategy", "mock_file"}
-        for feat in data["feats"]:
-            leaked = internal & feat.keys()
-            assert not leaked, f"Internal fields leaked: {leaked}"
-
-
-# ---------------------------------------------------------------------------
-# GET /api/feats/{feat_id}
-# ---------------------------------------------------------------------------
-
-class TestGetFeatMeta:
-    def test_valid_feat_returns_200(self, client):
-        assert client.get("/api/feats/chaos_index").status_code == 200
+        assert res.json()["id"] == feat_id
+        assert "data_file" not in res.json()
 
     def test_unknown_feat_returns_404(self, client):
-        assert client.get("/api/feats/does_not_exist").status_code == 404
-
-    def test_returned_feat_has_id(self, client):
-        data = client.get("/api/feats/chaos_index").json()
-        assert data["id"] == "chaos_index"
-
-    def test_no_internal_fields_in_response(self, client):
-        data = client.get("/api/feats/chaos_index").json()
-        assert "source_strategy" not in data
-        assert "mock_file" not in data
+        res = client.get("/api/feats/does_not_exist")
+        assert res.status_code == 404
+        assert "does_not_exist" in res.json()["detail"]
 
 
 # ---------------------------------------------------------------------------
-# GET /api/feats/{feat_id}/ranking
+# GET /api/feats/{id}/ranking
 # ---------------------------------------------------------------------------
 
-class TestGetRanking:
-    def test_valid_feat_returns_200(self, client):
-        assert client.get("/api/feats/rebounding_titles/ranking").status_code == 200
+class TestRanking:
+    @pytest.mark.parametrize("feat_id", FEAT_IDS)
+    def test_rodman_is_first_for_every_feat(self, client, feat_id):
+        data = client.get(f"/api/feats/{feat_id}/ranking").json()
+        assert data["rodman_is_first"] is True
+        assert data["rodman_in_ranking"] is True
+        assert data["ranking"][0]["player"] == "Dennis Rodman"
+
+    def test_response_shape(self, client):
+        data = client.get("/api/feats/season_rpg/ranking").json()
+        assert data.keys() == {
+            "feat_id", "id", "title", "subtitle", "description", "icon", "unit",
+            "decimals", "ranking", "source", "as_of", "scope", "all_time",
+            "rodman_in_ranking", "rodman_is_first",
+        }
+        assert data["ranking"][0].keys() == {
+            "rank", "player", "team", "value", "is_rodman", "season",
+        }
+        assert data["all_time"].keys() == {"scope", "ranking", "rodman_best"}
+
+    def test_feat_that_is_already_all_time_has_no_all_time_block(self, client):
+        data = client.get("/api/feats/trb_pct_season/ranking").json()
+        assert data["all_time"] is None
+
+    def test_default_returns_at_most_ten(self, client):
+        data = client.get("/api/feats/rebounding_titles/ranking").json()
+        assert 1 <= len(data["ranking"]) <= 10
+
+    def test_top_n_is_respected(self, client):
+        data = client.get("/api/feats/rebounding_titles/ranking?top_n=3").json()
+        assert [e["rank"] for e in data["ranking"]] == [1, 2, 3]
+
+    @pytest.mark.parametrize("top_n", ["0", "-1", "26", "999", "abc", "1.5"])
+    def test_invalid_top_n_is_rejected(self, client, top_n):
+        res = client.get(f"/api/feats/season_rpg/ranking?top_n={top_n}")
+        assert res.status_code == 422
+
+    @pytest.mark.parametrize("top_n", [1, 25])
+    def test_top_n_bounds_are_accepted(self, client, top_n):
+        res = client.get(f"/api/feats/season_rpg/ranking?top_n={top_n}")
+        assert res.status_code == 200
 
     def test_unknown_feat_returns_404(self, client):
         assert client.get("/api/feats/unknown/ranking").status_code == 404
 
-    def test_response_has_required_fields(self, client):
-        data = client.get("/api/feats/chaos_index/ranking").json()
-        for field in ("feat_id", "title", "subtitle", "unit", "source", "ranking",
-                      "rodman_in_ranking", "rodman_is_first"):
-            assert field in data, f"Missing field: {field}"
 
-    def test_ranking_is_list(self, client):
-        data = client.get("/api/feats/chaos_index/ranking").json()
-        assert isinstance(data["ranking"], list)
+class TestStaticStylePaths:
+    """The frontend asks for the '.json' paths, which the static site serves as files."""
 
-    def test_default_top_n_is_10(self, client):
-        data = client.get("/api/feats/chaos_index/ranking").json()
-        assert len(data["ranking"]) <= 10
+    def test_feats_json_matches_feats(self, client):
+        assert client.get("/api/feats.json").json() == client.get("/api/feats").json()
 
-    def test_custom_top_n_respected(self, client):
-        data = client.get("/api/feats/chaos_index/ranking?top_n=3").json()
-        assert len(data["ranking"]) <= 3
+    @pytest.mark.parametrize("feat_id", FEAT_IDS)
+    def test_ranking_json_matches_ranking(self, client, feat_id):
+        assert (client.get(f"/api/feats/{feat_id}/ranking.json").json()
+                == client.get(f"/api/feats/{feat_id}/ranking").json())
 
-    def test_top_n_clamped_at_25(self, client):
-        data = client.get("/api/feats/chaos_index/ranking?top_n=999").json()
-        assert len(data["ranking"]) <= 25
-
-    def test_source_is_live_or_mock(self, client):
-        data = client.get("/api/feats/chaos_index/ranking").json()
-        assert data["source"] in ("live", "mock")
-
-    def test_ranking_entries_have_required_fields(self, client):
-        data    = client.get("/api/feats/rebounding_titles/ranking").json()
-        required = {"rank", "player", "value", "is_rodman"}
-        for entry in data["ranking"]:
-            missing = required - entry.keys()
-            assert not missing, f"Entry missing fields: {missing}"
-
-    def test_ranks_are_sequential_from_one(self, client):
-        data  = client.get("/api/feats/rebounding_titles/ranking").json()
-        ranks = [e["rank"] for e in data["ranking"]]
-        assert ranks == list(range(1, len(ranks) + 1))
-
-    def test_rodman_is_first_flag_true_for_all_feats(self, client):
-        feat_ids = [
-            "rebounding_titles", "season_rpg",
-            "offensive_rebounds_season", "consecutive_titles", "chaos_index",
-        ]
-        for feat_id in feat_ids:
-            data = client.get(f"/api/feats/{feat_id}/ranking").json()
-            assert data["rodman_is_first"] is True, (
-                f"Feat '{feat_id}': rodman_is_first is False — "
-                f"rank #1 is '{data['ranking'][0]['player']}'"
-            )
-
-    def test_rodman_in_ranking_is_true_for_all_feats(self, client):
-        feat_ids = [
-            "rebounding_titles", "season_rpg",
-            "offensive_rebounds_season", "consecutive_titles", "chaos_index",
-        ]
-        for feat_id in feat_ids:
-            data = client.get(f"/api/feats/{feat_id}/ranking").json()
-            assert data["rodman_in_ranking"] is True, (
-                f"Feat '{feat_id}': Rodman not found in ranking at all"
-            )
+    def test_unknown_feat_ranking_json_returns_404(self, client):
+        assert client.get("/api/feats/unknown/ranking.json").status_code == 404
 
 
 # ---------------------------------------------------------------------------
-# Caching behaviour
+# Frontend routes
 # ---------------------------------------------------------------------------
 
-class TestCachingBehaviour:
-    def test_second_request_uses_cache(self, client, monkeypatch):
-        call_count = {"n": 0}
-        original_fetch = __import__("nba_client").fetch_ranking
+@pytest.mark.parametrize("path,content_type", [
+    ("/",          "text/html"),
+    ("/ranking",   "text/html"),
+    ("/timeline",  "text/html"),
+    ("/career",    "text/html"),
+    ("/method",    "text/html"),
+    ("/style.css", "text/css"),
+    ("/app.js",    "javascript"),
+])
+def test_frontend_files_are_served(client, path, content_type):
+    res = client.get(path)
+    assert res.status_code == 200
+    assert content_type in res.headers["content-type"]
+    assert res.content
+    assert "head:extra" not in res.text
 
-        def counting_fetch(feat, top_n=10):
-            call_count["n"] += 1
-            return original_fetch(feat, top_n)
 
-        monkeypatch.setattr("nba_client.fetch_ranking", counting_fetch)
+@pytest.mark.parametrize("feat_id", FEAT_IDS)
+def test_feat_page_carries_its_id_and_title(client, feat_id):
+    res = client.get(f"/feat/{feat_id}")
+    assert res.status_code == 200
+    assert f'<meta name="feat-id" content="{feat_id}" />' in res.text
+    assert feats_catalog.FEATS[feat_id]["title"] in res.text
 
-        client.get("/api/feats/chaos_index/ranking")
-        client.get("/api/feats/chaos_index/ranking")
 
-        assert call_count["n"] == 1, (
-            "fetch_ranking should only be called once; second request should hit cache"
-        )
+def test_unknown_feat_page_returns_404(client):
+    assert client.get("/feat/chaos_index").status_code == 404
+
+
+@pytest.mark.parametrize("name", ["site", *FEAT_IDS])
+def test_social_card_images_are_served(client, name):
+    res = client.get(f"/og/{name}.png")
+    assert res.status_code == 200
+    assert res.headers["content-type"] == "image/png"
+    assert res.content.startswith(b"\x89PNG")
+
+
+def test_unknown_social_card_returns_404(client):
+    assert client.get("/og/nope.png").status_code == 404
+
+
+def test_unknown_path_returns_404(client):
+    assert client.get("/nope").status_code == 404
+
+
+def test_fonts_are_served(client):
+    res = client.get("/fonts/bebas-neue-400.woff2")
+    assert res.status_code == 200
+    assert res.headers["content-type"] == "font/woff2"
+    assert res.content.startswith(b"wOF2")
+
+
+@pytest.mark.parametrize("name", ["nope.woff2", "OFL-DMMono.txt", "..%2fapp.js"])
+def test_other_files_in_the_fonts_route_return_404(client, name):
+    assert client.get(f"/fonts/{name}").status_code == 404

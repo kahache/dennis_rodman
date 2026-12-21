@@ -1,0 +1,67 @@
+{
+  "source": "Basketball-Reference — NBA single-season leaders for offensive rebound percentage",
+  "as_of": "2026-12-21",
+  "scope": "Every completed NBA season since the stat is tracked (1973–74) to 2025–26. The 2026–27 season, still in progress, is not included.",
+  "ranking": [
+    {
+      "player": "Dennis Rodman",
+      "team": "SAS",
+      "value": 20.83,
+      "season": "1994–95"
+    },
+    {
+      "player": "Jayson Williams",
+      "team": "NJN",
+      "value": 20.54,
+      "season": "1997–98"
+    },
+    {
+      "player": "Dennis Rodman",
+      "team": "CHI",
+      "value": 19.89,
+      "season": "1995–96"
+    },
+    {
+      "player": "Moses Malone",
+      "team": "BUF / HOU",
+      "value": 19.79,
+      "season": "1976–77"
+    },
+    {
+      "player": "Jayson Williams",
+      "team": "NJN",
+      "value": 19.78,
+      "season": "1995–96"
+    },
+    {
+      "player": "Moses Malone",
+      "team": "HOU",
+      "value": 19.6,
+      "season": "1979–80"
+    },
+    {
+      "player": "Moses Malone",
+      "team": "HOU",
+      "value": 19.18,
+      "season": "1978–79"
+    },
+    {
+      "player": "Dennis Rodman",
+      "team": "CHI",
+      "value": 18.85,
+      "season": "1996–97"
+    },
+    {
+      "player": "Clint Capela",
+      "team": "ATL",
+      "value": 18.68,
+      "season": "2023–24"
+    },
+    {
+      "player": "Moses Malone",
+      "team": "HOU",
+      "value": 18.6,
+      "season": "1977–78"
+    }
+  ]
+}

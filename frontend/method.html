@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How We Know — Rodman Historic Feats</title>
+  <!-- head:extra -->
+  <link rel="stylesheet" href="/style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔎</text></svg>" />
+</head>
+<body>
+
+  <!-- ── Sound toggle ── -->
+  <button class="sound-toggle" id="soundToggle" title="Toggle sound" aria-label="Toggle sound">
+    <span class="sound-icon" id="soundIcon" aria-hidden="true">🔊</span>
+  </button>
+
+  <main class="container">
+    <a href="/" class="back-btn">← All Feats</a>
+
+    <div class="page-header">
+      <span class="feat-icon-lg" aria-hidden="true">🔎</span>
+      <h1 class="header-title" style="font-size:clamp(2rem,7vw,4rem);">HOW WE<br><span>KNOW</span></h1>
+      <p class="header-sub">
+        Where every number on this site comes from, what "#1" means here,
+        and what we took out because it did not hold up.
+      </p>
+    </div>
+
+    <div class="divider"></div>
+
+    <article class="method">
+
+      <section class="context-block">
+        <h3>The rule</h3>
+        <p>
+          A feat is shown only if Dennis Rodman holds the highest value outright,
+          inside a scope that the page states in plain words. No ties at the top,
+          and no hand-picked order: every ranking is sorted by value.
+        </p>
+        <p>
+          The rule is not a promise, it is a test. An automated check reads every
+          data file and fails if Rodman is not the sole leader. When that happens
+          there are two honest options: narrow the scope and say so, or drop the feat.
+        </p>
+      </section>
+
+      <section class="context-block">
+        <h3>The sources</h3>
+        <p>
+          Each ranking is a snapshot copied by hand from a public source and
+          checked on the date shown. Nothing is fetched live, so a number can
+          only change when someone checks it again.
+        </p>
+        <div class="table-scroll">
+          <table class="sources-table">
+            <thead>
+              <tr>
+                <th scope="col">Feat</th>
+                <th scope="col">Rodman's mark</th>
+                <th scope="col">Scope</th>
+                <th scope="col">Source</th>
+                <th scope="col">Checked</th>
+              </tr>
+            </thead>
+            <tbody id="sourcesBody">
+              <tr><td colspan="5">Loading…</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Career figures in the head-to-head comparison and on the career page
+          come from each player's Basketball-Reference page, checked in December 2026.
+        </p>
+      </section>
+
+      <section class="context-block">
+        <h3>Scopes, and why they matter</h3>
+        <p>
+          Some records only stand inside a time window. Rodman's 523 offensive
+          rebounds in 1991–92 lead every season since 1982–83, but three Moses
+          Malone seasons before that rank higher. His 18.7 rebounds per game lead
+          every season since 1979–80, but 33 earlier seasons rank above it.
+        </p>
+        <p>
+          Wherever the scope is narrower than all-time, the ranking page has an
+          "All-time" switch that shows the full list and where Rodman really sits in it.
+        </p>
+      </section>
+
+      <section class="context-block">
+        <h3>What we removed</h3>
+        <p>
+          The first version of this site was built quickly with an AI coding
+          assistant, and nobody checked its numbers. A later audit found that the
+          rankings followed the order of the entries in each file, not their
+          values, and that several entries did not match the source their file named.
+        </p>
+        <p>
+          The clearest case was a "Chaos Index": a made-up score built from
+          technical fouls, flagrant fouls and ejections. Most of its inputs matched
+          no source, and by its own formula another player came out ahead of Rodman. The
+          published record does not support it either: Rodman is fifth in career
+          technical fouls, with 272, behind Karl Malone's 377 (regular season and
+          playoffs combined; Wikipedia, figures as of November 2026). The feat was deleted.
+        </p>
+        <p>
+          Also gone: a "live data" mode that sampled a handful of seasons and
+          could not produce a real historical ranking, rebounding titles credited
+          to players who never won one, and anecdotes we could not trace to a source.
+        </p>
+      </section>
+
+      <section class="context-block">
+        <h3>Found a mistake?</h3>
+        <p>
+          The data files, the tests and the full history of changes are public at
+          <a href="https://github.com/kahache/dennis_rodman" target="_blank" rel="noopener" class="footer-link">github.com/kahache/dennis_rodman</a>.
+          Open an issue with the source that disagrees and it will be checked.
+        </p>
+      </section>
+
+    </article>
+  </main>
+
+  <!-- ── Footer ── -->
+  <footer class="site-footer">
+    <div class="footer-content">
+      <p class="footer-copy">
+        🄯 Copyleft 2025
+        <a href="https://github.com/kahache" target="_blank" rel="noopener" class="footer-link">kahache</a>
+        — Text and data free to use, share, and remix under
+        <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener" class="footer-link">CC BY-SA 4.0</a>
+      </p>
+      <p class="footer-stats">Stats: Wikipedia + Basketball-Reference ✦ Built with AI assistance</p>
+      <p class="footer-stats">Unofficial fan site. Not affiliated with the NBA, any team or Dennis Rodman.</p>
+      <p class="footer-stats">Code under the MIT License</p>
+    </div>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>
