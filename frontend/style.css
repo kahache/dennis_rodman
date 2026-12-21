@@ -25,6 +25,7 @@
 /* ── CSS Variables ── */
 :root {
   --red:         #CE1141;
+  --red-text:    #FF4D6D;  /* same hue, light enough for small text on black (6.6:1) */
   --red-dark:    #9a0d2e;
   --red-glow:    rgba(206, 17, 65, 0.35);
   --gold:        #FFB81C;
@@ -95,9 +96,9 @@ code, .mono { font-family: var(--font-mono); }
 
 .header-eyebrow {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   letter-spacing: 0.2em;
-  color: var(--red);
+  color: var(--red-text);
   text-transform: uppercase;
   margin-bottom: 0.5rem;
   opacity: 0;
@@ -246,7 +247,7 @@ code, .mono { font-family: var(--font-mono); }
 
 .feat-subtitle {
   font-size: 0.8rem;
-  color: var(--red);
+  color: var(--red-text);
   font-family: var(--font-mono);
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -263,7 +264,7 @@ code, .mono { font-family: var(--font-mono); }
   position: absolute;
   bottom: 1.2rem;
   right: 1.2rem;
-  color: var(--red);
+  color: var(--red-text);
   font-size: 1.1rem;
   opacity: 0;
   transform: translateX(-8px);
@@ -332,7 +333,7 @@ code, .mono { font-family: var(--font-mono); }
 .ranking-header .feat-icon-lg { font-size: 2.8rem; margin-bottom: 0.5rem; display: block; }
 .ranking-header h1 { font-size: clamp(2rem, 6vw, 3.5rem); }
 .ranking-header .subtitle {
-  color: var(--red);
+  color: var(--red-text);
   font-family: var(--font-mono);
   font-size: 0.8rem;
   letter-spacing: 0.1em;
@@ -444,7 +445,7 @@ code, .mono { font-family: var(--font-mono); }
 .is-rodman:not(.rank-first) .value-number { color: var(--red); }
 
 .value-unit {
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   color: var(--text-muted);
   display: block;
   margin-top: 0.1rem;
@@ -459,7 +460,7 @@ code, .mono { font-family: var(--font-mono); }
   border: 1px solid rgba(0, 255, 157, 0.4);
   color: var(--worm-badge);
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   letter-spacing: 0.08em;
   padding: 0.2rem 0.55rem;
   border-radius: 100px;
@@ -490,7 +491,7 @@ code, .mono { font-family: var(--font-mono); }
   color: var(--text-muted);
   letter-spacing: 0.08em;
 }
-.site-footer span { color: var(--red); }
+.site-footer span { color: var(--red-text); }
 
 /* ============================================================
    ANIMATIONS
@@ -622,7 +623,7 @@ code, .mono { font-family: var(--font-mono); }
 
 .photo-credit {
   font-family: var(--font-mono);
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   color: var(--text-muted);
   text-align: center;
   margin-top: 0.5rem;
@@ -726,7 +727,7 @@ code, .mono { font-family: var(--font-mono); }
   pointer-events: none; mix-blend-mode: overlay; opacity: 0.4;
 }
 .photo-credit {
-  font-family: var(--font-mono); font-size: 0.65rem; color: var(--text-muted);
+  font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-muted);
   text-align: center; margin-top: 0.5rem; opacity: 0.6; letter-spacing: 0.04em;
 }
 
@@ -750,7 +751,7 @@ code, .mono { font-family: var(--font-mono); }
 
 /* ── H2H hint on ranking rows ── */
 .h2h-hint {
-  font-family: var(--font-mono); font-size: 0.65rem; color: var(--gold);
+  font-family: var(--font-mono); font-size: 0.75rem; color: var(--gold);
   letter-spacing: 0.06em; opacity: 0.7; margin-top: 0.2rem; display: block;
   transition: opacity 0.2s;
 }
@@ -801,7 +802,7 @@ code, .mono { font-family: var(--font-mono); }
 .dyk-panel.dyk-visible { opacity: 1; transform: translateY(0); }
 .dyk-icon { font-size: 2.5rem; flex-shrink: 0; line-height: 1; }
 .dyk-label {
-  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.15em;
+  font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.15em;
   color: var(--gold); text-transform: uppercase; margin-bottom: 0.3rem;
 }
 .dyk-headline { font-family: var(--font-display); font-size: 1.25rem; color: var(--text); margin-bottom: 0.5rem; }
@@ -836,7 +837,7 @@ code, .mono { font-family: var(--font-mono); }
 .h2h-rodman { border-left: 3px solid var(--red); padding-left: 0.75rem; }
 .h2h-player:last-child { text-align: right; border-right: 3px solid var(--text-muted); padding-right: 0.75rem; }
 .h2h-name { font-family: var(--font-display); font-size: 1.1rem; color: var(--text); }
-.h2h-note { font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-muted); margin-top: 0.2rem; }
+.h2h-note { font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-muted); margin-top: 0.2rem; }
 .h2h-vs {
   font-family: var(--font-display); font-size: 1.4rem; color: var(--red);
   text-align: center; text-shadow: 0 0 12px var(--red-glow);
@@ -848,15 +849,15 @@ code, .mono { font-family: var(--font-mono); }
   padding: 0.55rem 0.5rem; font-family: var(--font-mono); font-size: 0.95rem;
   color: var(--text-muted); width: 30%;
 }
-.h2h-val:first-child { color: var(--red); text-align: left; }
+.h2h-val:first-child { color: var(--red-text); text-align: left; }
 .h2h-val:last-child  { text-align: right; }
 .h2h-winner { color: var(--gold) !important; font-weight: 600; }
 .h2h-stat-label {
-  font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-muted);
+  font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-muted);
   text-align: center; letter-spacing: 0.05em; text-transform: uppercase;
 }
 .h2h-footer {
-  font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-muted);
+  font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-muted);
   text-align: center; margin-top: 1.5rem; opacity: 0.6;
 }
 
@@ -879,9 +880,9 @@ code, .mono { font-family: var(--font-mono); }
 }
 .bar-value { font-family: var(--font-display); font-size: 1rem; color: var(--black); white-space: nowrap; }
 .bar-meta { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
-.bar-team { font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-muted); }
+.bar-team { font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-muted); }
 .bar-badge {
-  font-family: var(--font-mono); font-size: 0.68rem; color: var(--gold);
+  font-family: var(--font-mono); font-size: 0.75rem; color: var(--gold);
   background: rgba(255,184,28,0.1); border: 1px solid rgba(255,184,28,0.3);
   padding: 0.15rem 0.5rem; border-radius: 100px;
 }
@@ -894,8 +895,7 @@ code, .mono { font-family: var(--font-mono); }
 .legend-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
 .legend-dot-title { background: var(--red); }
 .legend-dot-champ { background: var(--gold); }
-.legend-dot-both  { background: linear-gradient(135deg, var(--gold), var(--red)); }
-.legend-dot-peak  { background: var(--red); }
+.legend-dot-other { background: var(--black); border: 2px solid var(--text-muted); }
 .context-block {
   background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--red);
   border-radius: 8px; padding: 1.5rem; margin-top: 2rem;
@@ -931,17 +931,17 @@ code, .mono { font-family: var(--font-mono); }
 .season-card:hover { transform: translateY(-3px); border-color: var(--red); }
 .season-card.is-champion { border-color: rgba(255,184,28,0.4); box-shadow: 0 0 10px var(--gold-glow); }
 .season-card.is-title:not(.is-champion) { border-color: rgba(206,17,65,0.4); }
-.season-year { font-family: var(--font-mono); font-size: 0.65rem; color: var(--text-muted); }
-.season-team { font-family: var(--font-mono); font-size: 0.7rem; color: var(--red); margin: 0.1rem 0; }
+.season-year { font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-muted); }
+.season-team { font-family: var(--font-mono); font-size: 0.75rem; color: var(--red-text); margin: 0.1rem 0; }
 .season-rpg { font-family: var(--font-display); font-size: 1.3rem; color: var(--text); line-height: 1; }
-.season-rpg-label { font-family: var(--font-mono); font-size: 0.6rem; color: var(--text-muted); }
+.season-rpg-label { font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-muted); }
 .season-badges { margin-top: 0.3rem; display: flex; gap: 2px; justify-content: center; }
-.season-badge { font-size: 0.7rem; }
+.season-badge { font-size: 0.75rem; }
 
 /* ── Footer ── */
 .footer-content { display: flex; flex-direction: column; gap: 0.3rem; }
 .footer-copy { font-size: 0.8rem; color: var(--text-muted); }
-.footer-stats { font-size: 0.72rem; color: var(--text-muted); opacity: 0.6; }
+.footer-stats { font-size: 0.75rem; color: var(--text-muted); opacity: 0.6; }
 .footer-link {
   color: var(--red); text-decoration: none;
   transition: color 0.2s;
@@ -1057,3 +1057,11 @@ a.feat-card { display: block; color: inherit; text-decoration: none; }
   color: var(--text-muted);
 }
 .sources-table a { color: var(--gold); }
+
+/* ── Touch targets: at least 44 x 44 px ── */
+.sound-toggle, .h2h-close { width: 44px; height: 44px; }
+.share-btn { min-height: 44px; padding: 0.35rem 1.1rem; }
+.back-btn { min-height: 44px; display: inline-flex; align-items: center; }
+@media (max-width: 600px) {
+  .sound-toggle { width: 44px; height: 44px; }
+}

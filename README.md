@@ -21,13 +21,11 @@ dennis_rodman/
 │   ├── career.html         # RPG by season (SVG chart)
 │   ├── timeline.html       # The seven-title streak
 │   ├── method.html         # "How we know": rule, sources, what was removed
-│   ├── og/                 # Social-card images (generated, committed)
 │   ├── fonts/              # Self-hosted fonts (SIL Open Font License)
 │   ├── style.css
 │   └── app.js
 ├── scripts/
-│   ├── build_static.py     # Optional: writes the site as static files to dist/
-│   └── make_og.py          # Regenerates the social-card images
+│   └── build_static.py     # Optional: writes the site as static files to dist/
 ├── tests/
 ├── requirements-dev.txt
 └── pytest.ini
@@ -54,15 +52,13 @@ The tests need no network access. They also run on every push and pull request (
 
 ## Optional: Build It as Static Files
 
-The project is meant to be run locally, as above. If you prefer to host it somewhere, this writes the whole site (pages, JSON, fonts, images) to `dist/` as plain files, using only Python's standard library:
+The project is meant to be run locally, as above. If you prefer to host it somewhere, this writes the whole site (pages, JSON, fonts) to `dist/` as plain files, using only Python's standard library:
 
 ```bash
 python scripts/build_static.py
 ```
 
 A test checks that the built JSON equals what the development server returns.
-
-After changing a feat or its data, regenerate the social cards with `python scripts/make_og.py` (needs Chrome or Edge) and commit the images.
 
 ---
 
@@ -89,4 +85,4 @@ The career stats in the head-to-head drawer (`PLAYER_STATS` in `frontend/app.js`
 
 ## License
 
-Code: MIT (`LICENSE`). Text, data files and images: CC BY-SA 4.0 (`LICENSE-CONTENT.md`). Fonts: SIL Open Font License 1.1 (`frontend/fonts/`). Not affiliated with the NBA, any team or player, or the sources cited.
+Code: MIT (`LICENSE`). Text and data files: CC BY-SA 4.0 (`LICENSE-CONTENT.md`). Fonts: SIL Open Font License 1.1 (`frontend/fonts/`). Not affiliated with the NBA, any team or player, or the sources cited.

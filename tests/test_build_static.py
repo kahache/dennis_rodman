@@ -12,13 +12,12 @@ from backend.app import app
 from scripts import build_static
 
 FEAT_IDS = list(feats_catalog.FEATS)
-SITE = "https://example.test"
 
 
 @pytest.fixture(scope="module")
 def dist(tmp_path_factory):
     target = tmp_path_factory.mktemp("site") / "dist"
-    build_static.build(target, site_url=SITE)
+    build_static.build(target)
     return target
 
 
@@ -46,8 +45,6 @@ def test_every_page_and_asset_is_written(dist):
         assert (dist / name).is_file(), name
     for feat_id in FEAT_IDS:
         assert (dist / "feat" / f"{feat_id}.html").is_file()
-        assert (dist / "og" / f"{feat_id}.png").is_file()
-    assert (dist / "og" / "site.png").is_file()
 
 
 def test_no_page_keeps_the_placeholder(dist):
@@ -56,18 +53,12 @@ def test_no_page_keeps_the_placeholder(dist):
 
 
 @pytest.mark.parametrize("feat_id", FEAT_IDS)
-def test_feat_page_has_its_own_social_card(dist, feat_id):
+def test_feat_page_has_its_own_title_and_description(dist, feat_id):
     html = read(dist / "feat" / f"{feat_id}.html")
-    assert f'<meta property="og:url" content="{SITE}/feat/{feat_id}" />' in html
-    assert f'<meta property="og:image" content="{SITE}/og/{feat_id}.png" />' in html
+    feat = feats_catalog.FEATS[feat_id]
+    assert f"<title>{feat['title']} — " in html
     assert f'<meta name="feat-id" content="{feat_id}" />' in html
-
-
-def test_absolute_urls_are_left_out_when_the_site_url_is_unknown(tmp_path):
-    build_static.build(tmp_path / "dist")
-    html = read(tmp_path / "dist" / "index.html")
-    assert "og:title" in html
-    assert "og:image" not in html and "og:url" not in html
+    assert 'property="og:description"' in html
 
 
 def test_internal_links_point_to_files_that_exist(dist):
@@ -97,7 +88,6 @@ def test_build_replaces_a_previous_build(tmp_path):
 ALLOWED_ORIGINS = (
     "https://github.com/",                 # links
     "https://creativecommons.org/",        # links
-    "https://example.test",                # the SITE used in this build
 )
 
 

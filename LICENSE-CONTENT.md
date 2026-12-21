@@ -1,7 +1,6 @@
 # Content license
 
-The text, the data files in `backend/data/` and the generated images in
-`frontend/og/` are licensed under the
+The text and the data files in `backend/data/` are licensed under the
 [Creative Commons Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/)
 (CC BY-SA 4.0). Attribution: "Rodman Historic Feats by kahache".
 

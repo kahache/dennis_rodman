@@ -145,18 +145,6 @@ def test_unknown_feat_page_returns_404(client):
     assert client.get("/feat/chaos_index").status_code == 404
 
 
-@pytest.mark.parametrize("name", ["site", *FEAT_IDS])
-def test_social_card_images_are_served(client, name):
-    res = client.get(f"/og/{name}.png")
-    assert res.status_code == 200
-    assert res.headers["content-type"] == "image/png"
-    assert res.content.startswith(b"\x89PNG")
-
-
-def test_unknown_social_card_returns_404(client):
-    assert client.get("/og/nope.png").status_code == 404
-
-
 def test_unknown_path_returns_404(client):
     assert client.get("/nope").status_code == 404
 
