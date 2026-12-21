@@ -1,4 +1,4 @@
-"""Integration tests for the FastAPI app, using TestClient (no real server)."""
+"""Integration tests for the development server, using TestClient."""
 
 import pytest
 from fastapi.testclient import TestClient
@@ -63,12 +63,17 @@ class TestRanking:
         data = client.get("/api/feats/season_rpg/ranking").json()
         assert data.keys() == {
             "feat_id", "id", "title", "subtitle", "description", "icon", "unit",
-            "decimals", "ranking", "source", "as_of", "scope",
+            "decimals", "ranking", "source", "as_of", "scope", "all_time",
             "rodman_in_ranking", "rodman_is_first",
         }
         assert data["ranking"][0].keys() == {
             "rank", "player", "team", "value", "is_rodman", "season",
         }
+        assert data["all_time"].keys() == {"scope", "ranking", "rodman_best"}
+
+    def test_feat_that_is_already_all_time_has_no_all_time_block(self, client):
+        data = client.get("/api/feats/trb_pct_season/ranking").json()
+        assert data["all_time"] is None
 
     def test_default_returns_at_most_ten(self, client):
         data = client.get("/api/feats/rebounding_titles/ranking").json()
@@ -92,6 +97,21 @@ class TestRanking:
         assert client.get("/api/feats/unknown/ranking").status_code == 404
 
 
+class TestStaticStylePaths:
+    """The frontend asks for the '.json' paths, which the static site serves as files."""
+
+    def test_feats_json_matches_feats(self, client):
+        assert client.get("/api/feats.json").json() == client.get("/api/feats").json()
+
+    @pytest.mark.parametrize("feat_id", FEAT_IDS)
+    def test_ranking_json_matches_ranking(self, client, feat_id):
+        assert (client.get(f"/api/feats/{feat_id}/ranking.json").json()
+                == client.get(f"/api/feats/{feat_id}/ranking").json())
+
+    def test_unknown_feat_ranking_json_returns_404(self, client):
+        assert client.get("/api/feats/unknown/ranking.json").status_code == 404
+
+
 # ---------------------------------------------------------------------------
 # Frontend routes
 # ---------------------------------------------------------------------------
@@ -101,6 +121,7 @@ class TestRanking:
     ("/ranking",   "text/html"),
     ("/timeline",  "text/html"),
     ("/career",    "text/html"),
+    ("/method",    "text/html"),
     ("/style.css", "text/css"),
     ("/app.js",    "javascript"),
 ])
@@ -109,6 +130,31 @@ def test_frontend_files_are_served(client, path, content_type):
     assert res.status_code == 200
     assert content_type in res.headers["content-type"]
     assert res.content
+    assert "head:extra" not in res.text
+
+
+@pytest.mark.parametrize("feat_id", FEAT_IDS)
+def test_feat_page_carries_its_id_and_title(client, feat_id):
+    res = client.get(f"/feat/{feat_id}")
+    assert res.status_code == 200
+    assert f'<meta name="feat-id" content="{feat_id}" />' in res.text
+    assert feats_catalog.FEATS[feat_id]["title"] in res.text
+
+
+def test_unknown_feat_page_returns_404(client):
+    assert client.get("/feat/chaos_index").status_code == 404
+
+
+@pytest.mark.parametrize("name", ["site", *FEAT_IDS])
+def test_social_card_images_are_served(client, name):
+    res = client.get(f"/og/{name}.png")
+    assert res.status_code == 200
+    assert res.headers["content-type"] == "image/png"
+    assert res.content.startswith(b"\x89PNG")
+
+
+def test_unknown_social_card_returns_404(client):
+    assert client.get("/og/nope.png").status_code == 404
 
 
 def test_unknown_path_returns_404(client):

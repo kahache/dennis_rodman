@@ -19,86 +19,99 @@ const API_BASE = "";
 // STATIC DATA
 // ============================================================
 
-/** One wild fact per feat — shown in the Did You Know panel */
+/**
+ * One fact per feat, shown in the Did You Know panel.
+ * Every statement here follows from the checked data in backend/data/ or
+ * from the Basketball-Reference player pages (checked 2026-12-21).
+ */
 const DID_YOU_KNOW = {
+  trb_pct_season: {
+    headline: "Six of the twelve best seasons ever.",
+    fact: "Rebound rate estimates the share of available rebounds a player grabs while he is on the floor, so it does not depend on pace or minutes. Rodman's 29.7% in 1994–95 is the only season above 27% since the stat is tracked, and six of the twelve best seasons on record are his. He led the league in rebound rate eight years in a row, from 1990–91 to 1997–98; nobody else has led it more than four times.",
+    emoji: "🧲",
+  },
   rebounding_titles: {
-    headline: "Seven. Consecutive. Titles.",
-    fact: "Rodman won the rebounding crown in 1991–92 with Detroit — a team that was his rival. He then moved to San Antonio and kept winning. Then Chicago. The titles followed him across three franchises, three coaches, and three different offensive systems. Since 1973–74 the next best is Moses Malone, with six.",
+    headline: "Seven titles, three teams.",
+    fact: "Rodman won the rebounding crown twice with Detroit, twice with San Antonio and three times with Chicago. Since 1973–74 the next best is Moses Malone, with six. All-time, only Wilt Chamberlain has more: eleven.",
     emoji: "👑",
   },
+  consecutive_titles: {
+    headline: "Not even Wilt did it seven times in a row.",
+    fact: "Wilt Chamberlain won eleven rebounding titles, but never more than four in a row: Bill Russell took the crown from him in 1963–64 and 1964–65. Moses Malone got to five straight. Rodman's seven, from 1991–92 to 1997–98, is the longest streak in NBA history.",
+    emoji: "🔗",
+  },
   season_rpg: {
-    headline: "Shorter than most power forwards. Didn't care.",
-    fact: "Rodman's 18.7 RPG in 1991–92 is the highest league-leading average of the last 50 seasons. He pulled this off at 6'7\" — shorter than almost every center and most power forwards he competed against. His secret: he watched film obsessively and calculated where each teammate's shot would land before it left their hands.",
+    headline: "Listed at 6'7\".",
+    fact: "Since 1979–80, the five highest rebounding averages in a season all belong to Rodman, a 6'7\" forward. His 18.7 in 1991–92 ranks 34th all-time, and every one of the 33 seasons ahead of it was played before 1979–80.",
     emoji: "📐",
   },
-  offensive_rebounds_season: {
-    headline: "He studied shooters like a scientist.",
-    fact: "Rodman once explained that he mentally mapped every teammate's shooting arc and spin to predict the direction of a missed shot. He didn't just outwork people for offensive rebounds — he outthought them. He would position himself before the ball left the shooter's hands, often while defenders were still watching the flight path.",
-    emoji: "🧪",
+  orb_pct_season: {
+    headline: "One of every five misses.",
+    fact: "Offensive rebound rate estimates the share of his own team's missed shots a player recovers while he is on the floor. Rodman's 20.8% in 1994–95 is the best mark since the stat is tracked (1973–74), just ahead of Jayson Williams's 20.5% in 1997–98.",
+    emoji: "♻️",
   },
-  consecutive_titles: {
-    headline: "He was 36. Still averaging 15 RPG.",
-    fact: "The streak ended after the 1997–98 season — not because someone outrebounded him, but because Rodman was aging out of the game. He was 36 years old in that final title season and still pulled 15 RPG. Nobody else in NBA history has more than five in a row: Moses Malone, from 1980–81 to 1984–85.",
-    emoji: "🕰️",
+  offensive_rebounds_season: {
+    headline: "Only Moses got there first.",
+    fact: "Rodman's 523 offensive rebounds in 1991–92 are the fourth-highest total in NBA history. The three seasons above it all belong to Moses Malone, between 1978–79 and 1981–82. Since then, the closest anyone else has come is 443 (Jayson Williams, 1997–98).",
+    emoji: "💥",
   },
 };
 
 
-/** Career stats for head-to-head comparison. Shown when user clicks a ranking entry. */
+/**
+ * NBA regular-season career stats for the head-to-head drawer.
+ * Source: Basketball-Reference player pages, checked 2026-12-21.
+ * null = not recorded in that player's era. Rebounding titles come from the
+ * same data as the rankings.
+ */
 const PLAYER_STATS = {
   "Dennis Rodman": {
     seasons: 14, career_rpg: 13.1, best_rpg: 18.7,
-    career_ppg: 7.3,  career_apg: 1.8,  career_spg: 0.7, career_bpg: 0.6,
+    career_ppg: 7.3,  career_apg: 1.8, career_spg: 0.7, career_bpg: 0.6,
     reb_titles: 7, championships: 5, all_defensive: 8,
     note: "6'7\" PF / SF — The Worm",
   },
   "Wilt Chamberlain": {
     seasons: 14, career_rpg: 22.9, best_rpg: 27.2,
-    career_ppg: 30.1, career_apg: 4.4,  career_spg: null, career_bpg: null,
-    reb_titles: 11, championships: 2, all_defensive: 0,
-    note: "7'1\" C — The Big Dipper (pre-1980 era)",
+    career_ppg: 30.1, career_apg: 4.4, career_spg: null, career_bpg: null,
+    reb_titles: 11, championships: 2, all_defensive: 2,
+    note: "7'1\" C",
   },
   "Moses Malone": {
-    seasons: 21, career_rpg: 12.2, best_rpg: 17.6,
-    career_ppg: 20.3, career_apg: 1.4,  career_spg: 0.8, career_bpg: 1.3,
-    reb_titles: 6, championships: 1, all_defensive: 0,
-    note: "6'10\" C — Chairman of the Boards",
+    seasons: 19, career_rpg: 12.2, best_rpg: 17.6,
+    career_ppg: 20.6, career_apg: 1.4, career_spg: 0.8, career_bpg: 1.3,
+    reb_titles: 6, championships: 1, all_defensive: 2,
+    note: "6'10\" C / PF — NBA seasons only",
   },
   "Hakeem Olajuwon": {
     seasons: 18, career_rpg: 11.1, best_rpg: 14.0,
-    career_ppg: 21.8, career_apg: 2.5,  career_spg: 1.7, career_bpg: 3.1,
-    reb_titles: 2, championships: 2, all_defensive: 5,
-    note: "7'0\" C — The Dream",
-  },
-  "Dikembe Mutombo": {
-    seasons: 18, career_rpg: 10.3, best_rpg: 13.0,
-    career_ppg: 9.8,  career_apg: 1.5,  career_spg: 0.5, career_bpg: 3.3,
-    reb_titles: 2, championships: 0, all_defensive: 8,
-    note: "7'2\" C — Finger Wag",
-  },
-  "Kevin Garnett": {
-    seasons: 21, career_rpg: 10.0, best_rpg: 13.9,
-    career_ppg: 17.8, career_apg: 3.7,  career_spg: 1.3, career_bpg: 1.4,
-    reb_titles: 4, championships: 1, all_defensive: 9,
-    note: "6'11\" PF — The Big Ticket",
-  },
-  "Dwight Howard": {
-    seasons: 19, career_rpg: 11.8, best_rpg: 14.5,
-    career_ppg: 16.9, career_apg: 1.5,  career_spg: 0.9, career_bpg: 2.1,
-    reb_titles: 5, championships: 0, all_defensive: 5,
-    note: "6'10\" C — Superman",
-  },
-  "Andre Drummond": {
-    seasons: 12, career_rpg: 13.8, best_rpg: 17.8,
-    career_ppg: 14.0, career_apg: 1.6,  career_spg: 1.2, career_bpg: 1.6,
-    reb_titles: 4, championships: 0, all_defensive: 0,
-    note: "6'10\" C",
+    career_ppg: 21.8, career_apg: 2.5, career_spg: 1.7, career_bpg: 3.1,
+    reb_titles: 2, championships: 2, all_defensive: 9,
+    note: "7'0\" C",
   },
   "Bill Russell": {
     seasons: 13, career_rpg: 22.5, best_rpg: 24.7,
-    career_ppg: 15.1, career_apg: 4.3,  career_spg: null, career_bpg: null,
-    reb_titles: 4, championships: 11, all_defensive: 0,
-    note: "6'10\" C — 11 rings (pre-1980 era)",
+    career_ppg: 15.1, career_apg: 4.3, career_spg: null, career_bpg: null,
+    reb_titles: 4, championships: 11, all_defensive: 1,
+    note: "6'10\" C",
+  },
+  "Dwight Howard": {
+    seasons: 18, career_rpg: 11.8, best_rpg: 14.5,
+    career_ppg: 15.7, career_apg: 1.3, career_spg: 0.9, career_bpg: 1.8,
+    reb_titles: 5, championships: 1, all_defensive: 5,
+    note: "6'10\" C / PF",
+  },
+  "Kevin Garnett": {
+    seasons: 21, career_rpg: 10.0, best_rpg: 13.9,
+    career_ppg: 17.8, career_apg: 3.7, career_spg: 1.3, career_bpg: 1.4,
+    reb_titles: 4, championships: 1, all_defensive: 12,
+    note: "6'11\" PF / C",
+  },
+  "Dikembe Mutombo": {
+    seasons: 18, career_rpg: 10.3, best_rpg: 14.1,
+    career_ppg: 9.8,  career_apg: 1.0, career_spg: 0.4, career_bpg: 2.8,
+    reb_titles: 2, championships: 0, all_defensive: 6,
+    note: "7'2\" C",
   },
 };
 
@@ -245,7 +258,8 @@ function animateCounter(el, end, decimals = 0, ms = 1000) {
 const path = window.location.pathname;
 initSoundToggle();
 
-if      (path.includes("ranking"))  initRankingPage();
+if      (path.includes("ranking") || path.startsWith("/feat/")) initRankingPage();
+else if (path.includes("method"))   initMethodPage();
 else if (path.includes("timeline")) initTimelinePage();
 else if (path.includes("career"))   initCareerPage();
 else                                 initIndexPage();
@@ -262,8 +276,9 @@ window.addEventListener("pageshow", () => {
 async function initIndexPage() {
   const grid    = document.getElementById("featsGrid");
   const overlay = document.getElementById("loadingOverlay");
+  if (!grid) return;   // not the index page
   try {
-    const data = await apiFetch("/api/feats");
+    const data = await apiFetch("/api/feats.json");
     renderFeatCards(data.feats, grid, overlay);
   } catch (err) {
     grid.innerHTML = `
@@ -280,7 +295,7 @@ function renderFeatCards(feats, grid, overlay) {
   feats.forEach(feat => {
     const card = document.createElement("a");
     card.className = "feat-card";
-    card.href = `/ranking?feat=${encodeURIComponent(feat.id)}`;
+    card.href = `/feat/${encodeURIComponent(feat.id)}`;
     card.innerHTML = `
       <span class="feat-icon" aria-hidden="true">${esc(feat.icon)}</span>
       <div class="feat-title">${esc(feat.title)}</div>
@@ -303,7 +318,8 @@ function renderFeatCards(feats, grid, overlay) {
 
 async function initRankingPage() {
   const params  = new URLSearchParams(window.location.search);
-  const featId  = params.get("feat");
+  // /feat/<id> pages carry their id in a meta tag; /ranking?feat=<id> still works.
+  const featId  = document.querySelector('meta[name="feat-id"]')?.content || params.get("feat");
   const overlay = document.getElementById("loadingOverlay");
   const header  = document.getElementById("rankingHeader");
   const list    = document.getElementById("rankingList");
@@ -313,10 +329,11 @@ async function initRankingPage() {
   overlay.classList.add("visible");
 
   try {
-    const data = await apiFetch(`/api/feats/${encodeURIComponent(featId)}/ranking`);
+    const data = await apiFetch(`/api/feats/${encodeURIComponent(featId)}/ranking.json`);
     overlay.classList.remove("visible");
     renderRankingHeader(data, header);
     renderRankingList(data, list);
+    renderScopeToggle(data, header, list);
     renderDidYouKnow(featId);
     initH2HDrawer();
   } catch (err) {
@@ -360,13 +377,52 @@ function fallbackCopy(text, cb) {
   document.body.removeChild(i); cb();
 }
 
-function renderRankingList(data, container) {
+/**
+ * Lets the visitor switch between the scope where Rodman is #1 and the
+ * all-time list, for feats whose scope is narrower than all-time.
+ */
+function renderScopeToggle(data, header, list) {
+  if (!data.all_time) return;
+  const views = [
+    { label: "Where Rodman is #1", scope: data.scope, view: data },
+    { label: "All-time",           scope: data.all_time.scope, view: data.all_time },
+  ];
+  const group = document.createElement("div");
+  group.className = "scope-toggle";
+  group.setAttribute("role", "group");
+  group.setAttribute("aria-label", "Ranking scope");
+  const note = header.querySelector(".scope-note");
+
+  views.forEach((v, i) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "scope-btn";
+    btn.textContent = v.label;
+    btn.setAttribute("aria-pressed", String(i === 0));
+    btn.addEventListener("click", () => {
+      group.querySelectorAll(".scope-btn").forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+      note.textContent = v.scope;
+      renderRankingList(data, list, v.view);
+    });
+    group.appendChild(btn);
+  });
+  note.before(group);
+}
+
+/** `view` is the response itself or its `all_time` block. */
+function renderRankingList(data, container, view = data) {
   container.innerHTML = "";
-  if (!data.ranking?.length) {
+  const rows = [...(view.ranking || [])];
+  // All-time lists where Rodman is outside the top rows end with his best entry.
+  if (view.rodman_best) rows.push({ ...view.rodman_best, gapBefore: true });
+  if (!rows.length) {
     container.innerHTML = `<p style="color:var(--text-muted);text-align:center;padding:2rem;">No ranking data.</p>`;
     return;
   }
-  data.ranking.forEach((player, index) => {
+  rows.forEach((player, index) => {
+    if (player.gapBefore) {
+      container.insertAdjacentHTML("beforeend", `<div class="ranking-gap" aria-hidden="true">⋯</div>`);
+    }
     const isFirst  = player.rank === 1;
     const isRodman = player.is_rodman;
     let classes = "ranking-item";
@@ -480,13 +536,14 @@ function openH2H(playerName, opener) {
     { label: "Career PPG",        rodman: rodman.career_ppg,   opp: opponent.career_ppg,   higher: true,  fmt: v => v?.toFixed(1) ?? "N/A" },
     { label: "All-Defensive",     rodman: rodman.all_defensive, opp: opponent.all_defensive, higher: true, fmt: v => v ?? "N/A" },
     { label: "Career BPG",        rodman: rodman.career_bpg,   opp: opponent.career_bpg,   higher: true,  fmt: v => v?.toFixed(1) ?? "N/A" },
-    { label: "Seasons Played",    rodman: rodman.seasons,      opp: opponent.seasons,      higher: false, fmt: v => v ?? "N/A" },
+    { label: "Seasons Played",    rodman: rodman.seasons,      opp: opponent.seasons,      higher: null,  fmt: v => v ?? "N/A" },
   ];
 
   const rows = stats.map(s => {
     const rv = s.rodman, ov = s.opp;
-    const rodmanWins = rv != null && ov != null && (s.higher ? rv > ov : rv < ov);
-    const oppWins    = rv != null && ov != null && (s.higher ? ov > rv : ov < rv);
+    const comparable = s.higher !== null && rv != null && ov != null;
+    const rodmanWins = comparable && rv > ov;
+    const oppWins    = comparable && ov > rv;
     return `
       <tr>
         <td class="h2h-val ${rodmanWins ? 'h2h-winner' : ''}">${s.fmt(rv)}</td>
@@ -509,7 +566,7 @@ function openH2H(playerName, opener) {
       </div>
     </div>
     <table class="h2h-table"><tbody>${rows}</tbody></table>
-    <p class="h2h-footer">Highlighted values = better stat. Career regular season stats.</p>
+    <p class="h2h-footer">Highlighted values = higher. NBA regular-season career stats from Basketball-Reference, checked Dec 2026. N/A = not recorded in that era.</p>
   `;
 
   overlay.classList.add("active");
@@ -723,6 +780,31 @@ function renderSeasonCards(container) {
         <div class="season-badges">${badges.join("")}</div>
       </div>`;
   }).join("");
+}
+
+
+// ============================================================
+// METHOD PAGE — sources table built from the live data
+// ============================================================
+
+async function initMethodPage() {
+  const body = document.getElementById("sourcesBody");
+  if (!body) return;
+  try {
+    const { feats } = await apiFetch("/api/feats.json");
+    const rankings = await Promise.all(
+      feats.map(f => apiFetch(`/api/feats/${encodeURIComponent(f.id)}/ranking.json`)));
+    body.innerHTML = rankings.map(r => `
+      <tr>
+        <td><a href="/feat/${encodeURIComponent(r.feat_id)}">${esc(r.title)}</a></td>
+        <td>${esc(formatValue(r.ranking[0].value, r.decimals))} ${esc(r.unit)}</td>
+        <td>${esc(r.scope)}</td>
+        <td>${esc(r.source)}</td>
+        <td>${esc(r.as_of)}</td>
+      </tr>`).join("");
+  } catch (err) {
+    body.innerHTML = `<tr><td colspan="5">Couldn't load the sources. Please reload the page.</td></tr>`;
+  }
 }
 
 

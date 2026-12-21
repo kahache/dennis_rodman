@@ -1,6 +1,6 @@
 # 🐛 Rodman Historic Feats
 
-A tribute app for Dennis Rodman. Every feat shown is one where **The Worm ranks #1 by value**, within a scope the app states openly.
+A tribute site for Dennis Rodman. Every feat shown is one where **The Worm ranks #1 by value**, inside a scope the page states openly, with the source of every number.
 
 ---
 
@@ -9,52 +9,60 @@ A tribute app for Dennis Rodman. Every feat shown is one where **The Worm ranks 
 ```
 dennis_rodman/
 ├── backend/
-│   ├── app.py              # FastAPI app: API + static frontend
+│   ├── app.py              # FastAPI development server
+│   ├── pages.py            # Builds pages and JSON (shared by server and static build)
 │   ├── feats.py            # Feat catalog
 │   ├── rankings.py         # Loads a data file, sorts by value, assigns ranks
 │   ├── requirements.txt    # Runtime dependencies
 │   └── data/               # One checked snapshot per feat
 ├── frontend/
 │   ├── index.html          # Feat cards
-│   ├── ranking.html        # Top 10, "Did you know", head-to-head drawer
+│   ├── ranking.html        # Top 10, scope switch, "Did you know", head-to-head
 │   ├── career.html         # RPG by season (SVG chart)
 │   ├── timeline.html       # The seven-title streak
+│   ├── method.html         # "How we know": rule, sources, what was removed
+│   ├── og/                 # Social-card images (generated, committed)
 │   ├── style.css
 │   └── app.js
+├── scripts/
+│   ├── build_static.py     # Writes the deployable static site to dist/
+│   └── make_og.py          # Regenerates the social-card images
 ├── tests/
-│   ├── test_feats.py       # Catalog shape
-│   ├── test_rankings.py    # Ranking logic, data integrity, "Rodman is #1"
-│   └── test_api.py         # Endpoints, input validation, frontend routes
-├── requirements-dev.txt    # Runtime + test dependencies
-├── pytest.ini
-└── README.md
+├── vercel.json             # Static deployment: build command, headers
+├── requirements-dev.txt
+└── pytest.ini
 ```
 
 ---
 
-## Quick Start
+## Run It Locally
 
 ```bash
-# 1 — Install dependencies
 pip install -r backend/requirements.txt
-
-# 2 — Start the server (from the project root)
 uvicorn backend.app:app --port 8000 --reload
-
-# 3 — Open http://localhost:8000
+# open http://localhost:8000
 ```
-
----
 
 ## Run Tests
 
 ```bash
-# From the project root
 pip install -r requirements-dev.txt
 pytest
 ```
 
 The tests need no network access. They also run on every push and pull request (`.github/workflows/tests.yml`).
+
+## Build the Static Site
+
+The published site is plain files: the build step turns the data into JSON and writes everything to `dist/`. It needs only Python's standard library.
+
+```bash
+python scripts/build_static.py
+```
+
+`vercel.json` runs that command on deploy. A test checks that the built JSON equals what the development server returns. On Vercel the build also adds its cookieless Web Analytics script; that feature has to be switched on in the project's dashboard.
+
+After changing a feat or its data, regenerate the social cards with `python scripts/make_og.py` (needs Chrome or Edge) and commit the images.
 
 ---
 
@@ -62,17 +70,23 @@ The tests need no network access. They also run on every push and pull request (
 
 | Feat | Rodman's record | Scope | Source |
 |------|-----------------|-------|--------|
-| Most Rebounding Titles | 7 | Since 1973–74 | Wikipedia |
-| Highest Single-Season RPG | 18.7 in 1991–92 | League-leading averages since 1979–80 | Wikipedia |
+| Highest Rebound Rate in a Season | 29.73% in 1994–95 | All-time (tracked since 1970–71) | Basketball-Reference |
+| Most Rebounding Titles | 7 | Since 1973–74 | Wikipedia, Basketball-Reference |
+| Most Consecutive Rebounding Titles | 7 straight (1991–92 to 1997–98) | All-time | Wikipedia, Basketball-Reference |
+| Highest Single-Season RPG | 18.7 in 1991–92 | Since 1979–80 | Basketball-Reference |
+| Highest Offensive Rebound Rate in a Season | 20.83% in 1994–95 | All-time (tracked since 1973–74) | Basketball-Reference |
 | Most Offensive Rebounds in a Season | 523 in 1991–92 | Since 1982–83 | Basketball-Reference |
-| Most Consecutive Rebounding Titles | 7 straight (1991–92 to 1997–98) | All-time | Wikipedia |
 
-Scopes matter. All-time, three Moses Malone seasons (1978–79 to 1981–82) rank above Rodman's 523 offensive rebounds, and Wilt Chamberlain won 11 rebounding titles before 1973. The ranking page shows the scope and the source under each title.
+Scopes matter. Where the scope is narrower than all-time, the ranking page has an "All-time" switch that shows the full list and where Rodman really sits in it.
 
 ## Data
 
-Each file in `backend/data/` is a snapshot checked by hand on the date in its `as_of` field, and declares its `source` and `scope`. The order of entries in a file means nothing: rankings are sorted by value, and ties share a rank.
+Each file in `backend/data/` is a snapshot copied by hand from a public source and checked on the date in its `as_of` field. It declares its `source` and `scope`, and an `all_time` block when the scope is narrower than all-time. The order of entries means nothing: rankings are sorted by value, and ties share a rank. Seasons in progress are left out.
 
 To add a feat, add its data file and an entry in `backend/feats.py`. `tests/test_rankings.py` fails if Rodman is not the outright leader — in that case re-scope the feat honestly or leave it out.
 
-The career stats in the head-to-head drawer (`PLAYER_STATS` in `frontend/app.js`) and the "Did you know" anecdotes have **not** been checked against a source yet, except for the rebounding-title counts.
+The career stats in the head-to-head drawer (`PLAYER_STATS` in `frontend/app.js`) come from each player's Basketball-Reference page, checked 2026-12-21. Team abbreviations were added by hand where the source table does not show them.
+
+## License
+
+Code: MIT (`LICENSE`). Text, data files and images: CC BY-SA 4.0 (`LICENSE-CONTENT.md`). Not affiliated with the NBA, any team or player, or the sources cited.

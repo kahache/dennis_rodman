@@ -1007,3 +1007,53 @@ a.feat-card { display: block; color: inherit; text-decoration: none; }
     transition-delay: 0s !important;
   }
 }
+
+/* ── Scope toggle (declared scope / all-time) ── */
+.scope-toggle {
+  display: inline-flex;
+  margin-top: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  overflow: hidden;
+}
+.scope-btn {
+  background: transparent;
+  border: 0;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  padding: 0.6rem 1rem;
+  min-height: 44px;
+  cursor: pointer;
+}
+.scope-btn[aria-pressed="true"] { background: var(--gold); color: var(--black); }
+.ranking-gap {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 1.4rem;
+  line-height: 1;
+}
+
+/* ── Deep dives: three cards ── */
+.deep-dive-grid { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+
+/* ── Method page ── */
+.method .context-block { margin-top: 1.5rem; }
+.method .context-block p + p { margin-top: 0.75rem; }
+.table-scroll { overflow-x: auto; margin: 1rem 0; }
+.sources-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; min-width: 640px; }
+.sources-table th, .sources-table td {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.6rem 0.75rem;
+  border-bottom: 1px solid var(--border);
+}
+.sources-table th {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.sources-table a { color: var(--gold); }

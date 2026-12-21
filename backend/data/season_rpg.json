@@ -1,17 +1,127 @@
 {
-  "source": "Wikipedia — List of NBA annual rebounding leaders",
-  "as_of": "2026-12-16",
-  "scope": "League-leading averages only, seasons 1979–80 to 2025–26. Seasons that did not lead the league are not included.",
+  "source": "Basketball-Reference — NBA single-season leaders for rebounds per game",
+  "as_of": "2026-12-21",
+  "scope": "Completed NBA seasons, 1979–80 to 2025–26.",
   "ranking": [
-    { "player": "Dennis Rodman",  "team": "DET", "value": 18.7, "season": "1991–92" },
-    { "player": "Dennis Rodman",  "team": "DET", "value": 18.3, "season": "1992–93" },
-    { "player": "Dennis Rodman",  "team": "SAS", "value": 17.3, "season": "1993–94" },
-    { "player": "Dennis Rodman",  "team": "SAS", "value": 16.8, "season": "1994–95" },
-    { "player": "Dennis Rodman",  "team": "CHI", "value": 16.1, "season": "1996–97" },
-    { "player": "Andre Drummond", "team": "DET", "value": 16.0, "season": "2017–18" },
-    { "player": "Andre Drummond", "team": "DET", "value": 15.6, "season": "2018–19" },
-    { "player": "Ben Wallace",    "team": "DET", "value": 15.4, "season": "2002–03" },
-    { "player": "Moses Malone",   "team": "PHI", "value": 15.3, "season": "1982–83" },
-    { "player": "Kevin Love",     "team": "MIN", "value": 15.2, "season": "2010–11" }
-  ]
+    {
+      "player": "Dennis Rodman",
+      "team": "DET",
+      "value": 18.7,
+      "season": "1991–92"
+    },
+    {
+      "player": "Dennis Rodman",
+      "team": "DET",
+      "value": 18.3,
+      "season": "1992–93"
+    },
+    {
+      "player": "Dennis Rodman",
+      "team": "SAS",
+      "value": 17.3,
+      "season": "1993–94"
+    },
+    {
+      "player": "Dennis Rodman",
+      "team": "SAS",
+      "value": 16.8,
+      "season": "1994–95"
+    },
+    {
+      "player": "Dennis Rodman",
+      "team": "CHI",
+      "value": 16.1,
+      "season": "1996–97"
+    },
+    {
+      "player": "Andre Drummond",
+      "team": "DET",
+      "value": 16.0,
+      "season": "2017–18"
+    },
+    {
+      "player": "Andre Drummond",
+      "team": "DET",
+      "value": 15.6,
+      "season": "2018–19"
+    },
+    {
+      "player": "Kevin Willis",
+      "team": "ATL",
+      "value": 15.5,
+      "season": "1991–92"
+    },
+    {
+      "player": "Ben Wallace",
+      "team": "DET",
+      "value": 15.4,
+      "season": "2002–03"
+    },
+    {
+      "player": "Moses Malone",
+      "team": "PHI",
+      "value": 15.3,
+      "season": "1982–83"
+    }
+  ],
+  "all_time": {
+    "scope": "Every NBA season. The 33 seasons ahead of Rodman's best were all played before 1979–80.",
+    "ranking": [
+      {
+        "player": "Wilt Chamberlain",
+        "team": "PHW",
+        "value": 27.2,
+        "season": "1960–61"
+      },
+      {
+        "player": "Wilt Chamberlain",
+        "team": "PHW",
+        "value": 27.0,
+        "season": "1959–60"
+      },
+      {
+        "player": "Wilt Chamberlain",
+        "team": "PHW",
+        "value": 25.7,
+        "season": "1961–62"
+      },
+      {
+        "player": "Bill Russell",
+        "team": "BOS",
+        "value": 24.7,
+        "season": "1963–64"
+      },
+      {
+        "player": "Wilt Chamberlain",
+        "team": "PHI",
+        "value": 24.6,
+        "season": "1965–66"
+      },
+      {
+        "player": "Wilt Chamberlain",
+        "team": "SFW",
+        "value": 24.3,
+        "season": "1962–63"
+      },
+      {
+        "player": "Wilt Chamberlain",
+        "team": "PHI",
+        "value": 24.2,
+        "season": "1966–67"
+      },
+      {
+        "player": "Bill Russell",
+        "team": "BOS",
+        "value": 24.1,
+        "season": "1964–65"
+      }
+    ],
+    "rodman_best": {
+      "player": "Dennis Rodman",
+      "team": "DET",
+      "value": 18.7,
+      "season": "1991–92",
+      "rank": 34
+    }
+  }
 }

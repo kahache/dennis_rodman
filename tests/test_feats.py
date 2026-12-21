@@ -19,6 +19,9 @@ class TestEachFeat:
     def test_id_matches_catalog_key(self, key, feat):
         assert feat["id"] == key
 
+    def test_id_is_safe_in_urls_and_file_names(self, key, feat):
+        assert key.replace("_", "").isalnum() and key == key.lower()
+
     def test_text_fields_are_not_blank(self, key, feat):
         for field in ("title", "subtitle", "description", "icon", "unit"):
             assert feat[field].strip(), f"'{field}' is blank"

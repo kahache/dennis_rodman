@@ -1,0 +1,67 @@
+{
+  "source": "Basketball-Reference — NBA single-season leaders for total rebound percentage",
+  "as_of": "2026-12-21",
+  "scope": "Every completed NBA season since the stat is tracked (1970–71) to 2025–26.",
+  "ranking": [
+    {
+      "player": "Dennis Rodman",
+      "team": "SAS",
+      "value": 29.73,
+      "season": "1994–95"
+    },
+    {
+      "player": "Reggie Evans",
+      "team": "BRK",
+      "value": 26.67,
+      "season": "2012–13"
+    },
+    {
+      "player": "Dennis Rodman",
+      "team": "CHI",
+      "value": 26.56,
+      "season": "1995–96"
+    },
+    {
+      "player": "DeAndre Jordan",
+      "team": "LAC",
+      "value": 26.53,
+      "season": "2017–18"
+    },
+    {
+      "player": "Andre Drummond",
+      "team": "DET",
+      "value": 26.23,
+      "season": "2017–18"
+    },
+    {
+      "player": "Dennis Rodman",
+      "team": "DET",
+      "value": 26.19,
+      "season": "1991–92"
+    },
+    {
+      "player": "Clint Capela",
+      "team": "ATL",
+      "value": 26.06,
+      "season": "2020–21"
+    },
+    {
+      "player": "Andre Drummond",
+      "team": "DET / CLE",
+      "value": 26.04,
+      "season": "2019–20"
+    },
+    {
+      "player": "Dennis Rodman",
+      "team": "DET",
+      "value": 25.99,
+      "season": "1992–93"
+    },
+    {
+      "player": "Hassan Whiteside",
+      "team": "MIA",
+      "value": 25.94,
+      "season": "2018–19"
+    }
+  ]
+}

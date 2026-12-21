@@ -16,3 +16,4 @@ env/
 
 # env variables
 .env
+dist/

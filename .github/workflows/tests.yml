@@ -25,3 +25,4 @@ jobs:
             requirements-dev.txt
       - run: pip install -r requirements-dev.txt
       - run: pytest
+      - run: python scripts/build_static.py
